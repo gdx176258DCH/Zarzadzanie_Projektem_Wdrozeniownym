@@ -1,68 +1,55 @@
-# Liczenie osób w jednej strefie
-## Karta projektu i zespół
+# Karta projektu liczenia osób w jednej strefie
 
-**Klient:** mgr inż. Szymon Guzik, opiekun z firmy  
-**Wykonawca:** zespół projektowy, pięć osób  
-**Data:** 28 listopada 2026  
-**Status:** propozycja na spotkanie 2
+**Dla:** mgr inż. Szymon Guzik  
+**Od:** zespół projektowy Dominik, Daria, Ania, Arek, Mateusz  
+**Wydanie:** 28 listopada 2026  
 
-### 1. Problem klienta
-Klient chce znać bieżącą liczbę osób w jednej strefie. Kamera i komputer stoją na miejscu. Obraz zostaje przy kamerze, bo jego wysyłka to dziesiątki megabitów na sekundę. Klient dostaje liczbę i nazwę rozwiązania, które ją podało. Nagrania nie dostaje.
+Projekt rozpoczęty. Celem jest porównanie dwóch detektorów i przygotowanie prototypu, który przekazuje bieżącą liczbę osób przy jednym stoisku bez wysyłania obrazu. Karta określa podstawę realizacji, odpowiedzialności i decyzje potrzebne do odbioru.
 
-### 2. Cel mierzalny
-Proponowany próg odbioru: co najmniej 90% wykrytych osób i co najmniej 10 klatek na sekundę na Jetson Nano. Próg dotyczy obu rozwiązań: detektora klasycznego HOG + SVM i sieci neuronowej. Miary to czułość, precyzja, błąd liczenia i czas klatki na urządzeniu docelowym.
+## Cel i zakres
 
-Próg obowiązuje, gdy klient go przyjmie.
+Klientem biznesowym jest wystawca lub organizator pojedynczego stoiska. Przedstawicielem klienta i opiekunem projektu jest mgr inż. Szymon Guzik. Wykonawcą jest zespół: Dominik, Daria, Ania, Arek i Mateusz.
 
-### 3. Zakres
-| W zakresie | Poza zakresem |
-|---|---|
-| Jedna kamera, jedna strefa, Jetson Nano | Tożsamość, baza twarzy, emocje |
-| Dwa rozwiązania, jeden zbiór klatek | Obraz w chmurze, wiele kamer |
-| Protokół, co najmniej 50 oznaczonych klatek | Trenowanie modelu od zera, zakup sprzętu |
-| Wynik bez obrazu, raport, prezentacja | Inne wyzwania z katalogu |
+Rezultat obejmuje HOG + SVM, YOLO, wspólny zbiór co najmniej 50 oznaczonych klatek, porównanie w trzech szerokościach obrazu, wyjście liczby i sygnału tłoku, test integracji, raport oraz prezentację. Jetson Nano jest przyjętym przez zespół urządzeniem odbioru wydajności. Telefon jest drugim urządzeniem testowym.
 
-### 4. Sprzęt i dane
-| Element | Ustalenie |
-|---|---|
-| Sprzęt | Jetson Nano z kamerą — odbiór wydajności. Telefon komórkowy z kamerą i API — drugie urządzenie testowe. |
-| Program | `LicznikPrzechodniow` w repozytorium zespołu. Ma HOG + SVM oraz YOLOv8n przez OpenCV. |
-| Dane testowe | Nagranie za zgodą albo zbiór publiczny z licencją. Zbiór wspólny dla obu rozwiązań. |
+Nie obejmujemy rozpoznawania tożsamości, twarzy i emocji, wielu kamer, analizy zainteresowania, czasu pobytu, trenowania od zera, zakupu sprzętu, paneli analitycznych ani stałego utrzymania. Pełny opis granic zawiera brief.
 
-### 5. Ryzyka
-| Ryzyko | Odpowiedź |
-|---|---|
-| Sieć poniżej 10 klatek na sekundę na Nano | Dopasowanie modelu do urządzenia. Wynik z laptopa nie jest odbiorem. |
-| Brak zgody na nagranie | Zbiór publiczny z licencją i opis różnicy wobec miejsca montażu. |
-| Różne klatki dla obu rozwiązań | Jeden zbiór i jeden protokół. |
-| Zapis twarzy albo cech osoby | Poza zakresem. To identyfikacja osoby. |
+## Organizacja
 
-### 6. Harmonogram
-| Etap | Termin | Rezultat |
-|---|---|
-| Start | 7 listopada 2026 | Temat i zespół |
-| Karta | 25 listopada 2026 | Ten dokument |
-| Prototyp HOG + SVM | 28 listopada 2026, 11:20–14:25, sala C314 | Tabela pomiarów i protokół |
-| Dane | 29 listopada–12 grudnia 2026 | 50 oznaczonych klatek, pomiar A |
-| Sieć na Jetson Nano | 13 grudnia 2026, 8:00–11:05, sala B016 | Pomiar rozwiązania B |
-| Odbiór | 23 stycznia 2027, 11:20–14:25, sala B018 | Raport, prezentacja, wybór licznika |
+| Rola | Odpowiedzialność | Obsada |
+| --- | --- | --- |
+| Lider projektu | kontakt z klientem, plan, decyzje i koordynacja odbioru | do przydzielenia |
+| Detektor klasyczny | HOG + SVM, konfiguracja i pomiar A | do przydzielenia |
+| Sieć neuronowa | YOLO, zgodność modelu, optymalizacja i pomiar B | do przydzielenia |
+| Aplikacja i sprzęt | Nano, kamera, cykl wyniku i API, test telefonu | do przydzielenia |
+| Testy i dokumentacja | dane, oznaczenia, protokół, raport i przekazanie | do przydzielenia |
 
+Zespół ustala obsadę przed rozpoczęciem kolejnego etapu i wskazuje jedną osobę kontaktową. Do tego czasu odpowiedzialność za koordynację pozostaje wspólna; nie zastępuje to indywidualnych przypisań w zadaniach.
 
-### 7. Zespół
-| Imię | Numer albumu |
-|---|---|
-| Dominik | 83468 |
-| Daria | 61707 |
-| Ania | 85508 |
-| Arek | 84482 |
-| Mateusz | 88286 |
+## Plan realizacji
 
-Repozytorium zespołu: https://github.com/gdx176258DCH/Zarzadzanie_Projektem_Wdrozeniownym
+Prace prowadzone są w czterech sprintach: startowym 7–28 listopada 2026, przygotowania danych i środowiska 29 listopada–13 grudnia 2026, porównania i integracji 14 grudnia 2026–23 stycznia 2027 oraz zamknięcia 23–30 stycznia 2027. Szczegółowy plan i zależności opisuje oferta. Zadania i oś czasu są dostępne w Jirze wskazanej w spisie linków.
 
-| Rola | Odpowiedzialność |
-|---|---|
-| Lider | kontakt z klientem, harmonogram, protokół |
-| Model i przetwarzanie obrazu | rozwiązanie A, rozdzielczości, czas klatki |
-| Model i przetwarzanie obrazu | rozwiązanie B i dopasowanie do urządzenia |
-| Aplikacja i integracja ze sprzętem | uruchomienie na Jetson Nano, wyjście wyniku |
-| Testy, dane i dokumentacja | zbiór, oznaczenia, protokół, raport |
+Na spotkanie trzecie zespół przedstawia rozwiązanie B na wspólnych danych. Na spotkanie czwarte przekazuje obie tabele, wyjście wyniku bez wideo, raport i prezentację; klient wybiera wariant. Końcowe okno sprintu służy domknięciu uzgodnionych prac i nie przesuwa tych rezultatów.
+
+## Rejestr decyzji
+
+| Decyzja | Podstawa zespołu | Do potwierdzenia przez |
+| --- | --- | --- |
+| Scena i wynik | jedna strefa przy stoisku; bieżąca obecność, nie suma śladów | klienta: granica strefy i zasada liczenia osoby na granicy |
+| Jakość i szybkość | propozycja 90% czułości i 10 klatek na sekundę | klienta: progi, precyzja, błąd liczby i warunki testu |
+| Sprzęt | Jetson Nano do odbioru, telefon pomocniczo | klienta: podstawa odbioru; zespół: konfiguracja urządzeń |
+| Dane | publiczny film Calle preciados, wspólne oznaczenia | opiekuna: akceptacja zbioru i protokołu |
+| Sygnał tłoku | liczba większa od progu; wynik co sekundę | klienta: wartość progu, stabilizacja i opóźnienie sygnału |
+| Integracja | wynik bez wideo; API do wykonania | klienta: odbiorca, format, adres, zabezpieczenie i utrata łączności |
+| Architektura | przetwarzanie przy kamerze, ADR LP 0001 do LP 0005 | klienta: przyjęcie albo korekta propozycji |
+| Role i kontakt | pięć ról dla pięciu osób | zespół: przypisanie osób i wskazanie kontaktu |
+| Odbiór | raport obu metod i wybór wariantu do pracy | klienta: sposób potwierdzenia dostawy i termin odbioru |
+
+Powyższe pozycje pozostają otwarte. Do ich zamknięcia potrzebne jest zapisane potwierdzenie, osoba decydująca i data. Brak odpowiedzi nie oznacza akceptacji. Uzgodnienie protokołu przekazujemy opiekunowi mailowo.
+
+## Warunki zakończenia
+
+Zespół przekazuje wyniki obu detektorów na wspólnych danych i Nano, ocenę kryteriów, instrukcję uruchomienia, test wyjścia wyniku, raport ograniczeń oraz prezentację. Klient wybiera wariant i potwierdza odbiór. Wymagająca osobnego sprawdzenia jakość konkretnej lokalizacji nie wynika automatycznie z testu publicznego filmu.
+
+Rekomendacja opiekuna stanowi część zamknięcia projektu dydaktycznego. Zespół nie wystawia jej w imieniu klienta. Zmiana zakresu, kryteriów lub podstawy odbioru wymaga uzgodnienia i aktualizacji tej karty oraz zadań.

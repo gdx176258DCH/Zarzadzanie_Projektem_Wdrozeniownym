@@ -1,6 +1,10 @@
 ## Liczba osób w strefie
 
-Operator strefy chce na bieżąco wiedzieć, ile osób przebywa w jednym miejscu. Licznik osób pracuje przy kamerze i przekazuje na zewnątrz wyłącznie wynik: liczbę osób, czas i nazwę rozwiązania, które ją podało. Obraz nie opuszcza urządzenia.
+**Klient.** Wystawca lub organizator stoiska na konferencji albo targach.
+
+**Problem.** Klient nie ma obiektywnej miary ruchu przy stoisku i nie wie, kiedy w strefie robi się tłoczno. Sieć konferencyjna i prywatność gości wykluczają wysyłkę obrazu do chmury.
+
+**Scenariusz.** Jedna kamera IP przed stoiskiem, licznik przy kamerze, liczba osób w strefie co sekundę z sygnałem przekroczenia progu, raport do systemu odbiorcy. Obraz nie opuszcza urządzenia. Wynik to liczba, czas i nazwa rozwiązania — nie tożsamość.
 
 ![Kto korzysta z licznika i dokąd trafia wynik](embed:LP-Kontekst)
 

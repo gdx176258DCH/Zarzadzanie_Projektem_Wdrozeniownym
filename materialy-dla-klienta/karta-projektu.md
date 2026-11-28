@@ -1,35 +1,55 @@
-# Karta projektu
+# Karta projektu liczenia osób w jednej strefie
 
-**Projekt:** Liczenie osób w jednej strefie  
-**Data:** 28 listopada 2026  
-**Opiekun z firmy:** mgr inż. Szymon Guzik  
-**Wykonawca:** zespół projektowy: Dominik, Daria, Ania, Arek, Mateusz  
-**Urządzenie odbioru:** NVIDIA Jetson Nano z kamerą  
-**Urządzenie testowe:** telefon komórkowy z kamerą i API wyniku
+**Dla:** mgr inż. Szymon Guzik  
+**Od:** zespół projektowy Dominik, Daria, Ania, Arek, Mateusz  
+**Wydanie:** 28 listopada 2026  
 
-**Problem.** Klient potrzebuje bieżącej liczby osób w jednej strefie. Obraz pozostaje przy kamerze; na zewnątrz trafia wyłącznie wynik.
+Projekt rozpoczęty. Celem jest porównanie dwóch detektorów i przygotowanie prototypu, który przekazuje bieżącą liczbę osób przy jednym stoisku bez wysyłania obrazu. Karta określa podstawę realizacji, odpowiedzialności i decyzje potrzebne do odbioru.
 
-**Cel.** Co najmniej 90% wykrytych osób i co najmniej 10 klatek na sekundę na Jetson Nano, dla detektora klasycznego i dla sieci neuronowej. Miary: czułość, precyzja, błąd liczenia, czas klatki. Próg wymaga akceptacji klienta.
+## Cel i zakres
 
-| W zakresie | Poza zakresem |
-| --- | --- |
-| Jedna kamera, jedna strefa, Jetson Nano | Tożsamość, baza twarzy, emocje |
-| Dwa rozwiązania, jeden zbiór klatek | Obraz w chmurze, wiele kamer |
-| Protokół, 50 oznaczonych klatek, pomiar na urządzeniu | Trenowanie od zera, zakup sprzętu |
-| Wynik bez obrazu, raport, prezentacja | Inne scenariusze |
+Klientem biznesowym jest wystawca lub organizator pojedynczego stoiska. Przedstawicielem klienta i opiekunem projektu jest mgr inż. Szymon Guzik. Wykonawcą jest zespół: Dominik, Daria, Ania, Arek i Mateusz.
 
-| Ryzyko | Działanie |
-| --- | --- |
-| Sieć poniżej 10 klatek na sekundę | Optymalizacja na Jetson Nano |
-| Brak zgody na nagranie | Publiczny zbiór z licencją |
-| Różne dane dla obu rozwiązań | Jeden zbiór i jeden protokół |
-| Zapis wizerunku lub cech twarzy | Poza zakresem projektu |
+Rezultat obejmuje HOG + SVM, YOLO, wspólny zbiór co najmniej 50 oznaczonych klatek, porównanie w trzech szerokościach obrazu, wyjście liczby i sygnału tłoku, test integracji, raport oraz prezentację. Jetson Nano jest przyjętym przez zespół urządzeniem odbioru wydajności. Telefon jest drugim urządzeniem testowym.
 
-| Etap | Termin | Rezultat |
+Nie obejmujemy rozpoznawania tożsamości, twarzy i emocji, wielu kamer, analizy zainteresowania, czasu pobytu, trenowania od zera, zakupu sprzętu, paneli analitycznych ani stałego utrzymania. Pełny opis granic zawiera brief.
+
+## Organizacja
+
+| Rola | Odpowiedzialność | Obsada |
 | --- | --- | --- |
-| Start | 7.11.2026 | Temat i zespół |
-| Karta projektu | 25.11.2026 | Zakres i kryteria |
-| Prototyp detektora | 28.11.2026 | Rozwiązanie A, pierwsza tabela |
-| Dane i protokół | 29.11–12.12.2026 | 50 klatek, pomiar A |
-| Sieć na Jetson Nano | 13.12.2026 | Rozwiązanie B, druga tabela |
-| Odbiór | 23.01.2027 | Raport, prezentacja, wybór rozwiązania |
+| Lider projektu | kontakt z klientem, plan, decyzje i koordynacja odbioru | do przydzielenia |
+| Detektor klasyczny | HOG + SVM, konfiguracja i pomiar A | do przydzielenia |
+| Sieć neuronowa | YOLO, zgodność modelu, optymalizacja i pomiar B | do przydzielenia |
+| Aplikacja i sprzęt | Nano, kamera, cykl wyniku i API, test telefonu | do przydzielenia |
+| Testy i dokumentacja | dane, oznaczenia, protokół, raport i przekazanie | do przydzielenia |
+
+Zespół ustala obsadę przed rozpoczęciem kolejnego etapu i wskazuje jedną osobę kontaktową. Do tego czasu odpowiedzialność za koordynację pozostaje wspólna; nie zastępuje to indywidualnych przypisań w zadaniach.
+
+## Plan realizacji
+
+Prace prowadzone są w czterech sprintach: startowym 7–28 listopada 2026, przygotowania danych i środowiska 29 listopada–13 grudnia 2026, porównania i integracji 14 grudnia 2026–23 stycznia 2027 oraz zamknięcia 23–30 stycznia 2027. Szczegółowy plan i zależności opisuje oferta. Zadania i oś czasu są dostępne w Jirze wskazanej w spisie linków.
+
+Na spotkanie trzecie zespół przedstawia rozwiązanie B na wspólnych danych. Na spotkanie czwarte przekazuje obie tabele, wyjście wyniku bez wideo, raport i prezentację; klient wybiera wariant. Końcowe okno sprintu służy domknięciu uzgodnionych prac i nie przesuwa tych rezultatów.
+
+## Rejestr decyzji
+
+| Decyzja | Podstawa zespołu | Do potwierdzenia przez |
+| --- | --- | --- |
+| Scena i wynik | jedna strefa przy stoisku; bieżąca obecność, nie suma śladów | klienta: granica strefy i zasada liczenia osoby na granicy |
+| Jakość i szybkość | propozycja 90% czułości i 10 klatek na sekundę | klienta: progi, precyzja, błąd liczby i warunki testu |
+| Sprzęt | Jetson Nano do odbioru, telefon pomocniczo | klienta: podstawa odbioru; zespół: konfiguracja urządzeń |
+| Dane | publiczny film Calle preciados, wspólne oznaczenia | opiekuna: akceptacja zbioru i protokołu |
+| Sygnał tłoku | liczba większa od progu; wynik co sekundę | klienta: wartość progu, stabilizacja i opóźnienie sygnału |
+| Integracja | wynik bez wideo; API do wykonania | klienta: odbiorca, format, adres, zabezpieczenie i utrata łączności |
+| Architektura | przetwarzanie przy kamerze, ADR LP 0001 do LP 0005 | klienta: przyjęcie albo korekta propozycji |
+| Role i kontakt | pięć ról dla pięciu osób | zespół: przypisanie osób i wskazanie kontaktu |
+| Odbiór | raport obu metod i wybór wariantu do pracy | klienta: sposób potwierdzenia dostawy i termin odbioru |
+
+Powyższe pozycje pozostają otwarte. Do ich zamknięcia potrzebne jest zapisane potwierdzenie, osoba decydująca i data. Brak odpowiedzi nie oznacza akceptacji. Uzgodnienie protokołu przekazujemy opiekunowi mailowo.
+
+## Warunki zakończenia
+
+Zespół przekazuje wyniki obu detektorów na wspólnych danych i Nano, ocenę kryteriów, instrukcję uruchomienia, test wyjścia wyniku, raport ograniczeń oraz prezentację. Klient wybiera wariant i potwierdza odbiór. Wymagająca osobnego sprawdzenia jakość konkretnej lokalizacji nie wynika automatycznie z testu publicznego filmu.
+
+Rekomendacja opiekuna stanowi część zamknięcia projektu dydaktycznego. Zespół nie wystawia jej w imieniu klienta. Zmiana zakresu, kryteriów lub podstawy odbioru wymaga uzgodnienia i aktualizacji tej karty oraz zadań.

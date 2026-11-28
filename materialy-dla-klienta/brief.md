@@ -1,73 +1,50 @@
-# Liczenie osób w jednej strefie
+# Brief liczenia osób w jednej strefie
 
 **Dla:** mgr inż. Szymon Guzik  
-**Od:** zespół projektowy (Dominik, Daria, Ania, Arek, Mateusz)  
-**Data:** 28 listopada 2026  
-**Status:** propozycja do omówienia na spotkaniu
+**Od:** zespół projektowy Dominik, Daria, Ania, Arek, Mateusz  
+**Wydanie:** 28 listopada 2026  
 
-## Potrzeba klienta
+Projekt odpowiada na potrzebę wystawcy lub organizatora pojedynczego stoiska: bieżący odczyt liczby osób w jego otoczeniu ma pomagać kierować obsługę tam, gdzie robi się tłoczno. Oferujemy porównanie dwóch sposobów liczenia oraz prototyp przekazujący wynik bez obrazu. Skuteczność w konkretnej scenie zostanie oceniona w pomiarach.
 
-Klient chce na bieżąco wiedzieć, ile osób przebywa w jednej strefie. Kamera i mały komputer pracują na miejscu, a obraz nie opuszcza urządzenia. Na zewnątrz trafia wyłącznie wynik: liczba osób i, w razie potrzeby, ich położenie w kadrze.
+## Problem i korzyść
 
-Przetwarzanie przy kamerze ma sens, gdy liczy się czas reakcji, łącze nie przeniesie strumienia wideo, dane mają zostać na miejscu albo lokalizacja pracuje bez stałego dostępu do internetu. Urządzenie brzegowe jest słabsze od serwera, dlatego model dobieramy do sprzętu.
+Bez licznika obsługa ocenia obłożenie wzrokowo. Trudno porównać poziom obecności w różnych porach wydarzenia i szybko zauważyć przekroczenie ustalonego progu. Bieżący wynik ma ułatwić reakcję obsługi. Historia liczb może być gromadzona przez system odbiorcy; budowa panelu analitycznego i trwałej bazy historii nie jest częścią tej dostawy.
 
-## Co dostarczamy
+Liczba oznacza osoby fizycznie obecne w strefie w danej chwili. Nie oznacza zainteresowanych, klientów ani unikalnych odwiedzających. Nie rozróżniamy przejścia przez strefę od zatrzymania. Pomiar czasu pobytu oraz ocena opłacalności udziału w wydarzeniu wymagają osobnego zakresu i dodatkowych danych.
 
-Dwa rozwiązania liczenia osób, uruchomione na tym samym urządzeniu i porównane na tych samych klatkach:
+## Docelowy scenariusz
 
-- detektor klasyczny HOG + SVM,
-- sieć neuronowa (YOLO) dopasowana do urządzenia.
+1. Jedna kamera IP obejmuje jedną uzgodnioną strefę przy stoisku.
+2. Aplikacja na Jetson Nano przetwarza obraz na miejscu i wykrywa sylwetki.
+3. Co sekundę przygotowuje bieżącą liczbę osób, czas i nazwę użytej metody.
+4. Dołącza informację o przekroczeniu uzgodnionego progu tłoku.
+5. Wysyła wynik do systemu odbiorcy wskazanego przez klienta. Strumień wideo nie jest częścią wyjścia.
+6. Obsługa podejmuje decyzję na podstawie wyniku. Aplikacja nie steruje stoiskiem.
 
-Każde rozwiązanie mierzymy osobno: ile osób wykrywa i ile trwa przetworzenie jednej klatki. Wynik zawiera liczbę osób, czas i nazwę rozwiązania, które go podało. Na zakończenie klient otrzymuje raport z obiema tabelami i wybiera rozwiązanie do codziennej pracy.
+Jest to zachowanie docelowe. Obecny prototyp udostępnia lokalny podgląd i CSV; cykl sekundowy, alarm oraz API wymagają wykonania i sprawdzenia.
 
-## Proponowane kryteria odbioru
-
-Proponujemy próg: co najmniej 90% wykrytych osób i co najmniej 10 klatek na sekundę na Jetson Nano. Sam odsetek wykryć nie pokazuje, czy liczenie jest poprawne, dlatego odbiór opiera się na czterech miarach:
-
-1. Czułość: jaki odsetek rzeczywistych osób detektor znalazł.
-2. Precyzja: jaki odsetek wskazanych ramek rzeczywiście pokazuje osobę.
-3. Błąd liczenia: różnica między liczbą wykrytą a rzeczywistą liczbą osób na klatce.
-4. Wydajność: czas przetworzenia klatki na urządzeniu docelowym i wynikowa liczba klatek na sekundę.
-
-Ostateczny próg, urządzenie i warunki testu (dzień, noc, deszcz, tłum, odległość od kamery) zatwierdza klient.
-
-## Zakres
+## Dostawa i granice
 
 | W zakresie | Poza zakresem |
 | --- | --- |
-| Jedna kamera, jedna strefa, liczenie osób | Rozpoznawanie twarzy i tożsamości, analiza emocji |
-| Przetwarzanie na urządzeniu przy kamerze | Przesyłanie obrazu do chmury |
-| Wynik bez strumienia wideo | Wiele kamer i lokalizacji |
-| Zbiór testowy i protokół pomiarów | Trenowanie modelu od zera |
-| Dwa rozwiązania mierzone tym samym protokołem | Zakup sprzętu |
-| Raport porównawczy i prezentacja | Inne scenariusze, np. wykrywanie kasków czy znaków drogowych |
+| Jedna kamera i jedna strefa | Wiele kamer, stoisk i lokalizacji |
+| HOG + SVM oraz gotowy model YOLO | Trenowanie modelu od zera |
+| Porównanie na wspólnych oznaczonych klatkach | Wnioskowanie o zainteresowaniu lub sprzedaży |
+| Jetson Nano do odbioru i telefon do testów pomocniczych | Zakup sprzętu i zastąpienie odbioru testem z laptopa |
+| Bieżąca liczba i sygnał progu bez obrazu | Rozpoznawanie twarzy, tożsamości i emocji |
+| Wysyłka wyniku po uzgodnieniu integracji | Panel analityczny, trwała baza historii i stała obsługa produkcyjna |
+| Kod, instrukcja, protokół, raport i prezentacja | Pomiar czasu pobytu i unikalnych odwiedzających |
 
-Dodatkowy scenariusz może wejść do zakresu, jeśli klient go wybierze i wskaże, który element planu zastępuje.
+## Dane i sposób pracy
 
-## Dane i prywatność
+Do pierwszych pomiarów wybraliśmy film Calle preciados autorstwa OsvaldoGago z Wikimedia Commons, na licencji CC BY-SA 3.0. Zbiór zostanie opisany i oznaczony ręcznie. Film uliczny nie odtwarza w pełni warunków stoiska. Wynik na nim nie stanowi potwierdzenia jakości w miejscu docelowym.
 
-Nagranie osób jest danymi osobowymi. Miejsce montażu nagrywamy wyłącznie za zgodą i z rozmyciem twarzy. Do pierwszych pomiarów używamy publicznego nagrania z otwartą licencją albo materiału wskazanego przez klienta.
+W działaniu bieżącym obraz ma być przetwarzany lokalnie bez utrwalania w aplikacji. Materiał testowy i oznaczenia są osobnym, kontrolowanym zbiorem potrzebnym do odtworzenia pomiaru. Do materiałów klienta nie dołączamy rozpoznawalnych wizerunków. Przed użyciem nagrania z miejsca docelowego uzgadniamy warunki jego pozyskania, dostępu i przechowywania.
 
-Wynikiem jest liczba osób, nie ich tożsamość. Nie tworzymy bazy twarzy, nie zapisujemy cech wyglądu i nie analizujemy emocji. Klatka jest usuwana po zliczeniu, a do raportu nie trafia obraz z rozpoznawalną twarzą. Tymczasowy numer śladu, który zapobiega podwójnemu liczeniu tej samej osoby, istnieje najwyżej kilka sekund, nie jest przechowywany po sesji i nie wskazuje tożsamości.
+Prototyp wykorzystuje tymczasowe numery śladów, bez rozpoznawania tożsamości i bez zapisu tych numerów do CSV. Niewidoczny ślad jest domyślnie utrzymywany do 3 sekund po ostatnim wykryciu. Widoczna osoba może mieć ślad dłużej. Suma potwierdzonych śladów jest wielkością pomocniczą i nie zastępuje bieżącej liczby osób.
 
-Identyfikacja osób byłaby osobnym zleceniem. Rozporządzenie UE 2024/1689 (AI Act) nakłada na takie systemy ocenę zgodności, rejestrację i nadzór człowieka, a za naruszenia przewiduje kary do 35 mln euro albo 7% światowego obrotu. Ten zakres wykracza poza budżet semestru.
+## Podstawa odbioru
 
-## Sprzęt
+Proponujemy co najmniej 90% czułości i 10 przetworzonych klatek na sekundę na Jetson Nano. Oprócz nich raportujemy precyzję i błąd liczenia. Warunki sceny, dopuszczalne fałszywe wykrycia i błąd liczby wymagają uzgodnienia. Osobno sprawdzamy przekazywanie wyniku co sekundę i sygnał tłoku.
 
-Rozwiązania uruchamiamy na NVIDIA Jetson Nano z kamerą. Zespół dysponuje tym urządzeniem. Odbiór wydajności odbywa się na Jetson Nano.
-
-Drugim urządzeniem testowym jest telefon komórkowy z wbudowaną kamerą. Wynik z telefonu może trafiać do systemu odbiorcy przez API. Pomiar na telefonie i na laptopie ma charakter pomocniczy i jest opisany nazwą sprzętu; nie zastępuje odbioru na Jetson Nano.
-
-## Rozdzielczość obrazu
-
-Mniejszy obraz przetwarza się szybciej, ale detektor gubi osoby dalekie i na krawędziach kadru. Zbyt mały obraz uniemożliwia wykrycie sylwetki. Dlatego każde rozwiązanie mierzymy w trzech rozdzielczościach, a wybór rozdzielczości jest decyzją klienta podejmowaną na podstawie tabel.
-
-## Decyzje do podjęcia na spotkaniu
-
-1. Czy wynikiem ma być wyłącznie liczba osób?
-2. Czy strefa jest publicznie dostępna?
-3. Czy pomiar na Jetson Nano zamyka odbiór wydajności, a telefon zostaje drugim urządzeniem testowym?
-4. Jaki próg i jakie warunki obowiązują przy odbiorze? Próg jest wspólny dla obu rozwiązań.
-5. Skąd pochodzą nagrania testowe i kto udziela zgody na nagrywanie?
-6. Dokąd trafia wynik: w jakiej postaci, jak często i do jakiego systemu?
-7. Kto wystawia rekomendację po odbiorze?
+Porównanie obejmuje oba rozwiązania, nawet jeśli jedno nie spełni uzgodnionego progu. Przekazanie raportu porównawczego i dopuszczenie wybranego rozwiązania do pracy są odrębnymi decyzjami klienta. [Protokół pomiarów](protokol-pomiarow.md) opisuje sposób oceny.

@@ -4,6 +4,10 @@ Projekt zespołowy z przedmiotu Zarządzanie projektem wdrożeniowym, WSB Merito
 
 Klient chce znać bieżącą liczbę osób w jednej strefie. Kamera i mały komputer stoją na miejscu. Obraz zostaje przy kamerze. Na zewnątrz wychodzi tylko liczba osób i nazwa rozwiązania, które ją podało.
 
+## Podsumowanie realizacji projektu
+
+Dokument do przekazania klientowi: [podsumowanie w Wordzie](Podsumowanie-projektu-licznika-osob.docx) ([wersja tekstowa](Podsumowanie-projektu-licznika-osob.md)). Opisuje wykonane prace, aktualny stan, otwarte decyzje i dalszy plan oraz zawiera linki do kodu, dokumentacji, architektury i zadań.
+
 ## Zakres
 
 | W zakresie | Poza zakresem |

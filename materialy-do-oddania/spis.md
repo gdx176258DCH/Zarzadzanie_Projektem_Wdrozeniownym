@@ -1,11 +1,10 @@
-# Materiały do oddania
+# Materiały projektu do oddania
 
-| Dokument | Zadanie z zajęć | Plik Word | Stan |
-|---|---|---|---|
-| [Karta projektu i zespół](01-karta-i-zespol.md) | konwersatorium 1, zadanie 2 | `ZPW-01-karta-i-zespol.docx` | propozycja; skład zespołu wpisany, role do przydziału |
-| [Protokół pomiarów](02-protokol-pomiarow.md) | konwersatorium 2, zadania 1 i 2 | `ZPW-02-protokol-pomiarow.docx` | szkic do uzgodnienia; tabele bez pomiaru |
-| [Plan etapu 3 i ryzyka](03-plan-etapu-3-i-ryzyka.md) | konwersatorium 2, zadanie 3 | `ZPW-03-plan-etapu-3-i-ryzyka.docx` | plan |
+Aktualny komplet biznesowy jest w [pakiecie dla klienta](../materialy-dla-klienta/spis.md). Poniższe dokumenty odpowiadają zadaniom projektu i są zgodne z jego zakresem.
 
-Oferta dla klienta, czyli brief, proposal i karta, jest w `../materialy-dla-klienta/`.
+- [Karta i zespół](01-karta-i-zespol.md) oraz [Word](ZPW-01-karta-i-zespol.docx).
+- [Protokół pomiarów z tabelami](02-protokol-pomiarow.md) oraz [Word](ZPW-02-protokol-pomiarow.docx).
+- [Plan etapu trzeciego i ryzyka](03-plan-etapu-3-i-ryzyka.md) oraz [Word](ZPW-03-plan-etapu-3-i-ryzyka.docx).
+- [Stan projektu i ryzyka](04-stan-projektu-ryzyka-i-limity.md) oraz [Word](ZPW-04-stan-projektu-ryzyka-i-limity.docx).
 
-Raportu końcowego i prezentacji odbioru jeszcze nie ma. Powstają po pomiarze obu rozwiązań.
+Tabele oczekują na pomiary zespołu. Protokół pozostaje do uzgodnienia z opiekunem. Raport wyników i prezentacja odbioru powstają po pomiarze obu metod. Wcześniejsza paczka na spotkanie w przeglad-klienta-2026-11-28 jest materiałem historycznym, nie aktualnym kompletem po uruchomieniu projektu.
