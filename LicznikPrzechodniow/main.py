@@ -309,9 +309,15 @@ def main():
     p.add_argument('--csv',type=Path)
     p.add_argument('--max-frames',type=int,default=0)
     p.add_argument('--no-display',action='store_true')
-    p.add_argument('--select-zone', action='store_true',
-                   help='Pozwala zaznaczyć myszką strefę ROI na pierwszej klatce')
+    p.add_argument(
+    '--select-zone',
+    action=argparse.BooleanOptionalAction,
+    default=None,
+    help='Wybór strefy ROI; domyślnie włączony przy podglądzie kamery'
+)
     a=p.parse_args()
+    if a.select_zone is None:
+    a.select_zone = not a.no_display
     if a.width < 64 or a.confirmations < 1 or a.max_gap <= 0 or a.max_frames < 0 or a.confirm_window < a.confirmations or not 0 < a.nms < 1 or not 1.01 <= a.pyramid_scale <= 1.5 or not 0 < a.confidence < 1:
         p.error('Nieprawidłowy rozmiar, liczba potwierdzeń lub czas')
     if a.select_zone and a.no_display:
