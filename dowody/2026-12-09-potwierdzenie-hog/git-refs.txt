@@ -1,0 +1,3 @@
+local_HEAD=a3f54f4 Uzupełnienie dokumentacji i podsumowania stanu projektu
+origin_main=97f8d7d Merge pull request #1 from gdx176258DCH/feat/roi-zone-counting
+note=Bieg HOG wykonano na local_HEAD. ROI z origin_main nie wchodziło do tego potwierdzenia.

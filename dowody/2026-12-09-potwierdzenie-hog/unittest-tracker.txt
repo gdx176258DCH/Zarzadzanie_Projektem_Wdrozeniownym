@@ -1,0 +1,14 @@
+test_blank_and_small_frames (test_tracker.TrackerTests.test_blank_and_small_frames) ... ok
+test_brief_occlusion_preserves_count (test_tracker.TrackerTests.test_brief_occlusion_preserves_count) ... ok
+test_duplicate_boxes_suppressed (test_tracker.TrackerTests.test_duplicate_boxes_suppressed) ... ok
+test_intermittent_detections_can_confirm (test_tracker.TrackerTests.test_intermittent_detections_can_confirm) ... ok
+test_overlapping_people_kept_at_new_threshold (test_tracker.TrackerTests.test_overlapping_people_kept_at_new_threshold) ... ok
+test_return_after_expiry_is_new_id (test_tracker.TrackerTests.test_return_after_expiry_is_new_id) ... ok
+test_same_person_counted_once (test_tracker.TrackerTests.test_same_person_counted_once) ... ok
+test_two_people (test_tracker.TrackerTests.test_two_people) ... ok
+test_unconfirmed_detection_not_counted (test_tracker.TrackerTests.test_unconfirmed_detection_not_counted) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.035s
+
+OK

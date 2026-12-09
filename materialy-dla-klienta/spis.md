@@ -1,6 +1,6 @@
 # Pakiet dla klienta po uruchomieniu projektu
 
-Wydanie 28 listopada 2026. Projekt liczenia osób w jednej strefie przy stoisku.
+Wydanie 9 grudnia 2026. Projekt liczenia osób w jednej strefie przy stoisku. Stan prac zawiera lokalne potwierdzenie HOG z tego dnia; dowody leżą w `../dowody/2026-12-09-potwierdzenie-hog/`.
 
 - [Podsumowanie dla klienta](00-podsumowanie.docx) ([tekst](00-podsumowanie.md))
 - [Brief problemu i zakresu](brief.docx) ([tekst](brief.md))

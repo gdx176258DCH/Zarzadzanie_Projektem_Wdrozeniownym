@@ -1,0 +1,9 @@
+source=/Users/annabober/Documents/Priv/MEGA/prywatne/studia/zarzadzanie-projektem-wdrozeniowym/Zarzadzanie_Projektem_Wdrozeniownym/LicznikPrzechodniow/dane/Calle_preciados.ogv
+frames=36
+unique_tracks_total=9
+video=licznik-hog-demo.mp4
+snapshots=4
+snapshot=klatka-000-suma-0.png
+snapshot=klatka-012-suma-8.png
+snapshot=klatka-024-suma-8.png
+snapshot=klatka-035-suma-9.png

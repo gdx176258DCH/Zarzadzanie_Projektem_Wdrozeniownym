@@ -11,6 +11,7 @@ Pakiet obejmuje dokumenty po uruchomieniu projektu oraz odsyłacze do kodu, arch
 - Protokół pomiarów: [Word](protokol-pomiarow.docx), [wersja tekstowa](protokol-pomiarow.md).
 - Stan prac i ryzyka: [Word](stan-projektu.docx), [wersja tekstowa](stan-projektu.md).
 - Dokumenty i linki: [Word](linki.docx), [wersja tekstowa](linki.md).
+- Dowód lokalnego biegu HOG 9 grudnia 2026: [opis](../dowody/2026-12-09-potwierdzenie-hog/README.md), [CSV](../dowody/2026-12-09-potwierdzenie-hog/potwierdzenie-hog-640-2026-12-09.csv), [log testów](../dowody/2026-12-09-potwierdzenie-hog/unittest-tracker.txt).
 
 ## Repozytorium i praca zespołu
 

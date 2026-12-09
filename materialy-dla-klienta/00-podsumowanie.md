@@ -2,9 +2,9 @@
 
 **Dla:** mgr inż. Szymon Guzik  
 **Od:** zespół projektowy Dominik, Daria, Ania, Arek, Mateusz  
-**Wydanie:** 28 listopada 2026  
+**Wydanie:** 9 grudnia 2026  
 
-Projekt został uruchomiony. Przygotowaliśmy kod prototypu z dwoma detektorami, dokumentację zakresu i architektury oraz plan porównania. Najbliższy cel to oznaczone dane i pomiary na Jetson Nano. Odbiór nastąpi po testach i uzgodnieniu kryteriów z klientem.
+Projekt został uruchomiony. Przygotowaliśmy kod prototypu z dwoma detektorami, dokumentację zakresu i architektury oraz plan porównania. 9 grudnia 2026 lokalnie potwierdzono uruchomienie HOG na filmie zespołu i zapis CSV; szczegóły są w stanie projektu i w katalogu dowodu. Najbliższy cel to oznaczone dane i pomiary na Jetson Nano. Odbiór nastąpi po testach i uzgodnieniu kryteriów z klientem.
 
 ## Cel dla klienta
 
@@ -15,12 +15,12 @@ Dostarczamy wskaźnik bieżącej obecności w jednej strefie przy stoisku konfer
 | Obszar | Wykonane | Kolejny rezultat |
 | --- | --- | --- |
 | Organizacja | temat, zespół, repozytorium i zadania | przydział osób do ról i uzgodnienie decyzji |
-| Prototyp | kod HOG oraz YOLO, lokalna próba HOG | porównanie obu metod na Nano |
+| Prototyp | kod HOG oraz YOLO; 9 testów OK; bieg HOG 9 XII z CSV | porównanie obu metod na Nano |
 | Dane | publiczny film Calle preciados | co najmniej 50 oznaczonych klatek |
 | Architektura | model i wariant telefonu | potwierdzenie decyzji i konfiguracji |
-| Wyjście | podgląd lokalny i CSV | liczba co sekundę, sygnał tłoku i API |
+| Wyjście | podgląd lokalny i CSV z potwierdzenia | liczba co sekundę, sygnał tłoku i API |
 
-Jakość i wydajność na Nano oczekują na ocenę. Lokalna próba i testy śledzenia nie potwierdzają progu 90% czułości i 10 klatek na sekundę. Film uliczny nie zastępuje testu docelowego stoiska.
+Jakość i wydajność na Nano oczekują na ocenę. Lokalne potwierdzenie HOG i testy śledzenia nie potwierdzają progu 90% czułości i 10 klatek na sekundę. Film uliczny nie zastępuje testu docelowego stoiska.
 
 ## Następny etap i decyzje
 

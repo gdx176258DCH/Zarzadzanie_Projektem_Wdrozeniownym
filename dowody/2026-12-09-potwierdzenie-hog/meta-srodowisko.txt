@@ -1,0 +1,9 @@
+python=3.13.7
+opencv=4.14.0
+numpy=2.5.5
+platform=macOS-27.2.1-arm64-arm-64bit-Mach-O
+machine=arm64
+cwd=/Users/annabober/Documents/Priv/MEGA/prywatne/studia/zarzadzanie-projektem-wdrozeniowym/Zarzadzanie_Projektem_Wdrozeniownym/LicznikPrzechodniow
+source=dane/Calle_preciados.ogv
+source_bytes=18603633
+models_dir_exists=False
