@@ -36,6 +36,8 @@ class Track:
     counted: bool = False
     velocity: np.ndarray | None = None
     evidence: list = field(default_factory=lambda: [1])
+    zone_seen: bool = False
+    zone_counted: bool = False
 
 
 class Tracker:
@@ -121,6 +123,21 @@ def resize(frame, width):
     return cv2.resize(frame, (width, max(1, round(frame.shape[0]*width/frame.shape[1]))))
 
 
+def is_inside_zone(box, zone):
+    """Sprawdza, czy punkt przy stopach osoby znajduje się w strefie ROI."""
+    x, y, width, height = map(float, box)
+    zone_x, zone_y, zone_width, zone_height = map(int, zone)
+
+    # Środek dolnej krawędzi ramki jest przybliżeniem położenia stóp osoby.
+    person_x = x + width / 2
+    person_y = y + height
+
+    return (
+        zone_x <= person_x < zone_x + zone_width
+        and zone_y <= person_y < zone_y + zone_height
+    )
+
+
 class YoloDetector:
     def __init__(self, model, confidence=0.35, nms=0.60):
         import hashlib
@@ -164,6 +181,8 @@ def run(args):
     tracker = Tracker(args.confirmations, args.max_gap, args.confirm_window)
     cap = cv2.VideoCapture(source, backend)
     log = None
+    zone = None
+    zone_total = 0
     try:
         if not cap.isOpened():
             raise RuntimeError('Nie można otworzyć źródła. Sprawdź --source lub --backend any.')
@@ -173,8 +192,9 @@ def run(args):
             writer = csv.writer(log)
             writer.writerow(['date', 'frame', 'session', 'source_time_s', 'width', 'height',
                              'detections', 'unique_tracks_total', 'detect_ms', 'tracking_ms', 'processing_ms',
-                             'opencv', 'threshold', 'confirmations', 'max_gap_s', 'confirm_window', 'nms', 'pyramid_scale', 'detector', 'confidence'])
-        print('Q/Esc: koniec; R: reset licznika. Licznik oznacza potwierdzone ID, nie tożsamości.')
+                             'opencv', 'threshold', 'confirmations', 'max_gap_s', 'confirm_window', 'nms', 'pyramid_scale', 'detector', 'confidence',
+                             'zone_visitors_total', 'zone_x', 'zone_y', 'zone_width', 'zone_height'])
+        print('Q/Esc: koniec; R: reset obu liczników i nowa sesja. ID są tymczasowe, nie oznaczają tożsamości.')
         print('OpenCV:', cv2.__version__)
         number, session, previous, fps = 0, 1, time.perf_counter(), 0.0
         while True:
@@ -185,6 +205,18 @@ def run(args):
                 break
             begin = time.perf_counter()
             frame = resize(raw, args.width)
+
+            # Strefę wybieramy raz, na pierwszej klatce, i używamy jej do końca sesji.
+            if args.select_zone and zone is None:
+                window_name = 'Zaznacz strefe ROI - Enter zatwierdza, C anuluje'
+                selected = cv2.selectROI(
+                    window_name, frame, showCrosshair=True, fromCenter=False
+                )
+                cv2.destroyWindow(window_name)
+                zone = tuple(int(value) for value in selected)
+                if zone[2] <= 0 or zone[3] <= 0:
+                    raise RuntimeError('Nie wybrano strefy ROI. Uruchom program ponownie i zaznacz prostokat.')
+
             start = time.perf_counter()
             boxes = detector.detect(frame)
             after_detection = time.perf_counter()
@@ -192,6 +224,17 @@ def run(args):
             media_fps = cap.get(cv2.CAP_PROP_FPS)
             timestamp = (number / media_fps if media_fps > 0 else number / 25.0) if isinstance(source, str) else after_detection
             tracks = tracker.update(boxes, timestamp)
+
+            # Każde potwierdzone ID jest liczone najwyżej raz, jeśli choć raz
+            # znalazło się w zaznaczonej strefie.
+            if zone is not None:
+                for _, track in tracks:
+                    if is_inside_zone(track.box, zone):
+                        track.zone_seen = True
+                    if track.counted and track.zone_seen and not track.zone_counted:
+                        zone_total += 1
+                        track.zone_counted = True
+
             after_tracking = time.perf_counter()
             detect_ms = (after_detection-start)*1000
             tracking_ms = (after_tracking-after_detection)*1000
@@ -201,17 +244,30 @@ def run(args):
             fps = rate if not fps else 0.9*fps+0.1*rate
             previous = now
             if log:
+                zone_values = list(zone) if zone is not None else ['', '', '', '']
                 writer.writerow([datetime.now().astimezone().isoformat(), number, session, round(timestamp, 3) if isinstance(source, str) else '',
                                  frame.shape[1], frame.shape[0], len(boxes), tracker.total,
                                  round(detect_ms,3), round(tracking_ms,3), round(processing_ms,3),
-                                 cv2.__version__, args.threshold, args.confirmations, args.max_gap, args.confirm_window, args.nms, args.pyramid_scale, args.detector, args.confidence])
+                                 cv2.__version__, args.threshold, args.confirmations, args.max_gap, args.confirm_window, args.nms, args.pyramid_scale, args.detector, args.confidence,
+                                 zone_total, *zone_values])
+
+            if zone is not None:
+                zx, zy, zw, zh = zone
+                cv2.rectangle(frame, (zx, zy), (zx + zw, zy + zh), (255, 0, 0), 2)
+                cv2.putText(frame, 'STREFA ZLICZANIA', (zx, max(18, zy - 8)),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 0, 0), 2)
+
             for ident, track in tracks:
                 x,y,w,h = map(int, track.box)
                 color = (0,220,0) if track.counted else (0,190,255)
                 cv2.rectangle(frame,(x,y),(x+w,y+h),color,2)
                 cv2.putText(frame,f'ID {ident}',(max(0,x),max(18,y-6)),cv2.FONT_HERSHEY_SIMPLEX,.55,color,2)
             cv2.rectangle(frame,(0,0),(frame.shape[1],85),(25,25,25),-1)
-            cv2.putText(frame,f'SUMA PRZECHODNIOW (ID): {tracker.total}',(10,25),cv2.FONT_HERSHEY_SIMPLEX,.65,(0,255,255),2)
+            if zone is not None:
+                counter_label = f'ODWIEDZINY STREFY: {zone_total}'
+            else:
+                counter_label = f'SUMA PRZECHODNIOW (ID): {tracker.total}'
+            cv2.putText(frame, counter_label, (10, 25), cv2.FONT_HERSHEY_SIMPLEX, .65, (0, 255, 255), 2)
             cv2.putText(frame,f'W kadrze: {len(boxes)} | FPS: {fps:.1f}',(10,50),cv2.FONT_HERSHEY_SIMPLEX,.5,(255,255,255),1)
             cv2.putText(frame,f'AI: {detect_ms:.1f} ms | R: reset | Q: koniec',(10,73),cv2.FONT_HERSHEY_SIMPLEX,.5,(255,255,255),1)
             number += 1
@@ -222,10 +278,13 @@ def run(args):
                     break
                 if key == ord('r'):
                     tracker.reset()
+                    zone_total = 0
                     session += 1
             if args.max_frames and number >= args.max_frames:
                 break
         print(f'Suma potwierdzonych przechodniów (ID): {tracker.total}')
+        if zone is not None:
+            print(f'Liczba odwiedzin wybranej strefy: {zone_total}')
     finally:
         cap.release()
         if log:
@@ -250,9 +309,13 @@ def main():
     p.add_argument('--csv',type=Path)
     p.add_argument('--max-frames',type=int,default=0)
     p.add_argument('--no-display',action='store_true')
+    p.add_argument('--select-zone', action='store_true',
+                   help='Pozwala zaznaczyć myszką strefę ROI na pierwszej klatce')
     a=p.parse_args()
     if a.width < 64 or a.confirmations < 1 or a.max_gap <= 0 or a.max_frames < 0 or a.confirm_window < a.confirmations or not 0 < a.nms < 1 or not 1.01 <= a.pyramid_scale <= 1.5 or not 0 < a.confidence < 1:
         p.error('Nieprawidłowy rozmiar, liczba potwierdzeń lub czas')
+    if a.select_zone and a.no_display:
+        p.error('--select-zone wymaga okna graficznego; usuń opcję --no-display')
     run(a)
 
 
