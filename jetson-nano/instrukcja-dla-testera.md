@@ -11,23 +11,61 @@ Stan na **12 grudnia 2026**.
 | Aplikacja | `~/paczka/LicznikPrzechodniow` |
 | Detektory | HOG + SVM oraz YOLO (`models/yolov8n.onnx`, onnxruntime CUDA) |
 | Kamera zespołu | CSI IMX219-77 na **J13 (CAM0)** → `/dev/video0` |
-| Konto | `zgredek` |
-| Ostatni znany IP | `192.168.42.153` (może się zmienić — sprawdź `hostname -I`) |
+| Konto systemowe | `zgredek` (hasło dostajesz od Ani poza GitHubem — **nie** leży w tym repo) |
+| Ostatni znany IP | `192.168.42.153` (może się zmienić — zawsze sprawdź `hostname -I`) |
 | Kod w GitHubie | [LicznikPrzechodniow](https://github.com/gdx176258DCH/Zarzadzanie_Projektem_Wdrozeniownym/tree/main/LicznikPrzechodniow) (commit z panelem i Argusem) |
 
 **Prywatność:** nie nagrywamy ciągłego wideo z pokoju / ulicy. Zapisujemy tylko wybrane klatki JPG przy wykryciu osób (hity) oraz CSV liczb — do weryfikacji w zespole.
 
 ---
 
+## 0. Od zera — jak włączyć wszystko (kolejność)
+
+Zrób to w tej kolejności. Szczegóły są w §1–2 i §5–6.
+
+1. **Kamera** — jeśli taśma nie jest włożona: wyłącz zasilanie Nano, podłącz IMX219 do **J13** (§1.2), dopiero potem zasilanie.
+2. **Kabel sieciowy** — wtyczka RJ45 z Nano do routera / switcha / laptopa z udostępnianiem (ta sama sieć lokalna co laptop grupy). Nano **nie ma** wbudowanego Wi‑Fi.
+3. **HDMI + klawiatura + mysz** — monitor włączony.
+4. **Zasilanie** — Micro-USB 5 V / 2 A albo DC barrel. Zielona dioda przy Micro-USB = żyje.
+5. **Logowanie** — na ekranie logowania użytkownik **`zgredek`**, hasło od Ani (nie z Gita). Wejdź na pulpit.
+6. **Sprawdź sieć** — w terminalu na Nano: `hostname -I` → powinien być adres `192.168.…` (§2).
+7. **Sprawdź kamerę** — `ls /dev/video0` (§1.3).
+8. **Monitoring** — terminal 1: `./uruchom-okno-weryfikacja.sh` (§5). Obraz nie może być zielony.
+9. **Panel** — terminal 2: `./uruchom-panel.sh` → przeglądarka `http://127.0.0.1:8765/` → zakładka **Zbieranie** (§6).
+10. Po teście: `Q` w oknie YOLO, skopiuj folder hitów (§7).
+
+Praca tylko przy HDMI (bez laptopa) wystarczy do punktów 1–9. SSH z laptopa (§2.3) jest opcją, nie wymogiem dnia testu.
+
+---
+
 ## 1. Uruchomienie sprzętu
 
-1. Karta microSD w slocie **pod modułem z radiatorem** (nie na dużej płytce).
-2. Monitor HDMI, klawiatura, mysz (do okna YOLO i panelu wygodnie).
-3. Zasilanie: Micro-USB 5 V / 2 A albo DC barrel.
-4. Poczekaj na pulpit. Zielona dioda przy Micro-USB = urządzenie żyje.
-5. Kamera IMX219: **wyłącz zasilanie** przed podłączaniem taśmy. Złącze **J13**, srebrne styki w stronę radiatora, niebieska strona taśmy na zewnątrz. Dociśnij zatrzask.
+### 1.1. Przed zasilaniem
 
-Sprawdzenie kamery po starcie:
+1. Karta microSD w slocie **pod modułem z radiatorem** (nie na dużej płytce nośnej).
+2. Monitor HDMI włączony, klawiatura i mysz USB (do logowania, okna YOLO i panelu).
+3. Kabel Ethernet w gnieździe RJ45 Nano (zalecane) — drugi koniec w routerze / switchu / sieci grupy.
+4. Zasilanie: Micro-USB 5 V / 2 A albo DC barrel — podłącz **na końcu**.
+
+### 1.2. Kamera IMX219
+
+**Wyłącz zasilanie** przed podłączaniem taśmy.
+
+- Złącze **J13 (CAM0)**.
+- Srebrne styki taśmy w stronę radiatora, niebieska strona taśmy na zewnątrz.
+- Dociśnij zatrzask.
+
+Potem dopiero włącz zasilanie.
+
+### 1.3. Logowanie na pulpit
+
+1. Poczekaj na ekran logowania / pulpit. Zielona dioda przy Micro-USB = urządzenie żyje.
+2. Zaloguj się:
+   - **użytkownik:** `zgredek`
+   - **hasło:** przekazuje Ania w zespole (SMS / ustnie / hasło zespołu). **Nie ma go w GitHubie** i nie wpisuj go do commitów ani do issues.
+3. Otwórz terminal (Ctrl+Alt+T albo ikona Terminal).
+
+### 1.4. Sprawdzenie kamery po starcie
 
 ```bash
 ls /dev/video*
@@ -38,31 +76,63 @@ Oczekiwane: `/dev/video0` oraz `imx219 … bound` (magistrala 8). Błąd I2C na 
 
 ---
 
-## 2. Sieć i SSH
+## 2. Sieć (kabel) i SSH
 
-Na Nano:
+### 2.1. Połączenie po kablu Ethernet
+
+Nano Developer Kit **nie ma** wbudowanego Wi‑Fi. Do testów w grupie używaj **kabla**:
+
+1. Włóż kabel RJ45 do gniazda Ethernet na płycie Nano.
+2. Drugi koniec:
+   - do **routera / switcha** sieci, w której jest laptop grupy, **albo**
+   - do laptopa z udostępnianiem połączenia / mostkiem (gdy nie ma routera).
+3. Na pulpicie Nano otwórz terminal i poczekaj kilka sekund na adres:
 
 ```bash
 hostname -I
+ip -br addr show
 ```
 
-Szukaj adresu `192.168.…` (nie `172.17.…` — to Docker).
+4. Szukaj adresu zaczynającego się od `192.168.…` (albo innego prywatnego z Waszej sieci).  
+   **Pomiń** `172.17.…` — to Docker, nie sieć do SSH.
+5. Gdy kabel jest OK, a adresu nadal nie ma:
 
-Z laptopa w tej samej sieci:
+```bash
+nmcli device status
+# eth0 powinien być "connected" albo "connecting"
+sudo nmcli device connect eth0
+hostname -I
+```
+
+6. Opcjonalnie (Wi‑Fi przez dongle USB): tylko gdy dongle jest włożony i widać `wlan0` — wtedy `nmcli device wifi list` i połączenie z SSID. To **zapas**, nie domyślna droga.
+
+### 2.2. Czy laptop „widzi” Nano
+
+Laptop i Nano muszą być w **tej samej sieci lokalnej**. Na laptopie:
+
+```bash
+ping ADRES_IP_Z_NANO
+```
+
+### 2.3. SSH z laptopa (opcjonalnie)
 
 ```bash
 ssh zgredek@ADRES_IP
-# albo z kluczem zespołu:
+# albo z kluczem zespołu (jeśli masz klucz na laptopie):
 ssh -i ~/.ssh/id_ed25519_jetson zgredek@ADRES_IP
 ```
 
-Tunel do panelu z Maca (opcjonalnie):
+Hasło przy pierwszym SSH bez klucza = to samo hasło konta `zgredek` (od Ani).
+
+Tunel do panelu z Maca (gdy panel działa na Nano, a przeglądarkę otwierasz na Macu):
 
 ```bash
 ssh -L 8765:127.0.0.1:8765 -i ~/.ssh/id_ed25519_jetson zgredek@ADRES_IP
 ```
 
 Potem w przeglądarce na Macu: `http://127.0.0.1:8765/`.
+
+Bez tunelu: panel otwierasz **na samym Nano** w przeglądarce pod tym samym adresem.
 
 ---
 
@@ -215,14 +285,15 @@ Przed udostępnianiem poza zespołem: rozważ zamazanie rozpoznawalnych twarzy (
 
 ## 7. Typowy dzień testu (checklista)
 
-1. Włącz Nano + HDMI + kamera.
-2. `ls /dev/video0` OK.
-3. Terminal 1: `./uruchom-okno-weryfikacja.sh` — sprawdź, że obraz **nie jest zielony**.
-4. Terminal 2: `./uruchom-panel.sh` → przeglądarka → zakładka **Zbieranie**.
-5. Przepuść kilka osób / scen; oceń 5–10 hitów w panelu (notatki: pies, śnieg, zasłonięcie…).
-6. Stop monitoringu (`Q`).
-7. Skopiuj folder hitów + ewentualnie `wyniki/okno-….csv`.
-8. Na zajęciach: panel w trybie **Przegląd** + wspólna rozmowa o FP/FN.
+Najpierw pełny start z **§0** (kabel, logowanie `zgredek`, sieć, kamera). Potem:
+
+1. Na Nano: `hostname -I` ma sensowny adres; `ls /dev/video0` OK.
+2. Terminal 1: `cd ~/paczka/LicznikPrzechodniow` i `./uruchom-okno-weryfikacja.sh` — obraz **nie jest zielony**.
+3. Terminal 2: `./uruchom-panel.sh` → przeglądarka → zakładka **Zbieranie**.
+4. Przepuść kilka osób / scen; oceń 5–10 hitów w panelu (notatki: pies, śnieg, zasłonięcie…).
+5. Stop monitoringu (`Q`).
+6. Skopiuj folder hitów + ewentualnie `wyniki/okno-….csv`.
+7. Na zajęciach: panel w trybie **Przegląd** + wspólna rozmowa o FP/FN.
 
 Równolegle (osobny wątek SCRUM-12): oznaczanie ≥50 klatek z filmu **Calle preciados** — to oficjalny zbiór porównania HOG vs YOLO; hity z kamery są diagnostyką, nie zastępują oznaczeń z protokołu.
 
@@ -231,7 +302,7 @@ Równolegle (osobny wątek SCRUM-12): oznaczanie ≥50 klatek z filmu **Calle pr
 ## 8. Czego nie robić
 
 - Nie formatuj karty na Macu („Inicjowanie dysku”).
-- Nie licz na wbudowane Wi‑Fi Nano (dongle / Ethernet / hotspot).
+- Nie licz na wbudowane Wi‑Fi Nano — domyślnie **Ethernet po kablu** (ew. dongle Wi‑Fi albo hotspot).
 - Nie używaj `--backend any` do oceny koloru CSI (zielony Bayer).
 - Nie zabijaj monitoringu `kill -9` bez potrzeby — Argus często wymaga potem `sudo systemctl restart nvargus-daemon`.
 - Nie traktuj jednego biegu ze śniegiem / psami jako pomiaru odbioru — oznacz jako poza warunkami.
@@ -243,7 +314,8 @@ Równolegle (osobny wątek SCRUM-12): oznaczanie ≥50 klatek z filmu **Calle pr
 | Objaw | Co sprawdzić |
 | --- | --- |
 | Czarny ekran HDMI | zasilanie, karta w module, kabel |
-| Brak SSH | `hostname -I`, ta sama sieć, ping |
+| Brak adresu IP / brak SSH | kabel RJ45, `nmcli device status`, `hostname -I` (nie `172.17`), ta sama sieć, `ping` z laptopa |
+| Nie znam hasła | poproś Anię — hasła nie ma w GitHubie |
 | Brak `/dev/video*` | taśma J13, zasilanie wyłączone przy montażu, `dmesg` |
 | Zielony ekran | Argus: `./uruchom-okno-weryfikacja.sh` |
 | `Failed to create CaptureSession` | `sudo systemctl restart nvargus-daemon` |
@@ -263,4 +335,4 @@ Równolegle (osobny wątek SCRUM-12): oznaczanie ≥50 klatek z filmu **Calle pr
 - CSV przebiegu `wyniki/okno-….csv` albo `hog-` / `yolo-`
 - Notatka: CSI/USB, warunki (śnieg, światło), typowe błędy (psy, fałszywe ID)
 
-Kontakt w zespole: Ania (sprzęt i ten dokument).
+Kontakt w zespole: Ania (sprzęt, hasło konta `zgredek`, ten dokument).
