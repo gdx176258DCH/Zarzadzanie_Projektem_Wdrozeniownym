@@ -15,7 +15,7 @@ Proposed
 
 ## 1. Potrzeba biznesowa
 
-Klient potrzebuje liczby osób, nie ich tożsamości. Identyfikacja osób podlega rozporządzeniu UE 2024/1689 (AI Act): wymaga oceny zgodności, rejestracji i nadzoru człowieka, a kary sięgają 35 mln euro albo 7% światowego obrotu.
+Klient przy stoisku potrzebuje bieżącej liczby osób i sygnału tłoku, żeby skierować obsługę — nie tożsamości gościa. Samo liczenie daje porównywalny w czasie wskaźnik obłożenia także wtedy, gdy błąd absolutny nie jest zerowy; decyzja operacyjna opiera się na kierunku zmiany i progu, nie na identyfikacji. Identyfikacja osób (w tym biometria) podlega rozporządzeniu UE 2024/1689 (AI Act): wymaga oceny zgodności, rejestracji i nadzoru człowieka, a kary sięgają 35 mln euro albo 7% światowego obrotu. To osobne zlecenie względem potrzeby reakcji na tłok.
 
 ## 2. Stan obecny, stan docelowy i luka
 

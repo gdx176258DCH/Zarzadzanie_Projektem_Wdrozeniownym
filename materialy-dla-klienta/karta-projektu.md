@@ -2,9 +2,9 @@
 
 **Dla:** mgr inż. Szymon Guzik  
 **Od:** zespół projektowy Dominik, Daria, Ania, Arek, Mateusz  
-**Wydanie:** 28 listopada 2026  
+**Wydanie:** 12 grudnia 2026  
 
-Projekt rozpoczęty. Celem jest porównanie dwóch detektorów i przygotowanie prototypu, który przekazuje bieżącą liczbę osób przy jednym stoisku bez wysyłania obrazu. Karta określa podstawę realizacji, odpowiedzialności i decyzje potrzebne do odbioru.
+Projekt jest w toku. Celem jest porównanie dwóch detektorów i przygotowanie prototypu, który przekazuje bieżącą liczbę osób przy jednym stoisku bez wysyłania obrazu. Karta określa podstawę realizacji, odpowiedzialności i decyzje potrzebne do odbioru. Stan prac i ryzyka po uruchomieniu prototypu na Jetson Nano: [stan-projektu.md](stan-projektu.md).
 
 ## Cel i zakres
 
@@ -36,9 +36,11 @@ Na spotkanie trzecie zespół przedstawia rozwiązanie B na wspólnych danych. N
 
 | Decyzja | Podstawa zespołu | Do potwierdzenia przez |
 | --- | --- | --- |
+| Zakres bez identyfikacji | sama bieżąca liczba i sygnał tłoku; bez twarzy, tożsamości i bazy wizerunków — decyzja operacyjna przy stoisku nie wymaga „kim”, tylko „ile teraz”; identyfikacja = osobne zlecenie | klienta: potwierdzenie zakresu albo decyzja o rozszerzeniu |
 | Scena i wynik | jedna strefa przy stoisku; bieżąca obecność, nie suma śladów | klienta: granica strefy i zasada liczenia osoby na granicy |
-| Jakość i szybkość | propozycja 90% czułości i 10 klatek na sekundę | klienta: progi, precyzja, błąd liczby i warunki testu |
-| Sprzęt | Jetson Nano do odbioru, telefon pomocniczo | klienta: podstawa odbioru; zespół: konfiguracja urządzeń |
+| Ustawienie kamery | propozycja zespołu (wydanie 12 XII): 2,2–2,8 m; kąt 30–45°; odległość 2–6 m; światło hali; CSI IMX219 na Nano; obraz lokalnie; bez twarzy/tożsamości ([warunki](warunki-ustawienia-kamery.md)) | opiekuna: wysokość, kąt, odległość, granica ROI/kadr, dostęp do Nano |
+| Jakość i szybkość | propozycja 90% czułości i 10 klatek na sekundę; pierwszy bieg HOG na Nano (film, szerokość 640) ok. 4 kl/s — poniżej propozycji szybkości; bez pomiaru czułości do czasu oznaczeń | klienta: progi, precyzja, błąd liczby i warunki testu |
+| Sprzęt | Jetson Nano uruchomiony (HOG + kamera CSI); telefon pomocniczo | klienta: podstawa odbioru; zespół: YOLO i dalsza konfiguracja |
 | Dane | publiczny film Calle preciados, wspólne oznaczenia | opiekuna: akceptacja zbioru i protokołu |
 | Sygnał tłoku | liczba większa od progu; wynik co sekundę | klienta: wartość progu, stabilizacja i opóźnienie sygnału |
 | Integracja | wynik bez wideo; API do wykonania | klienta: odbiorca, format, adres, zabezpieczenie i utrata łączności |

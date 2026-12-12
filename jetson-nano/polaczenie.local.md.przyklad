@@ -1,0 +1,16 @@
+# Połączenie SSH z Jetson Nano (wzorzec)
+
+Skopiuj do `polaczenie.local.md` i uzupełnij po pierwszym bootcie.
+Pliku `polaczenie.local.md` nie commitnij i nie wklejaj do czatu.
+
+- data:
+- użytkownik:
+- host lub IP:
+- port SSH: 22
+- uwagi (Wi‑Fi SSID bez hasła, kamera podłączona tak/nie):
+
+Sprawdzenie:
+
+```bash
+ssh UZYTKOWNIK@ADRES 'uname -a && python3 --version'
+```

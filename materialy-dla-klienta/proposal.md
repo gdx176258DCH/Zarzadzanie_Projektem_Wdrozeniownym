@@ -2,9 +2,22 @@
 
 **Dla:** mgr inż. Szymon Guzik  
 **Od:** zespół projektowy Dominik, Daria, Ania, Arek, Mateusz  
-**Wydanie:** 28 listopada 2026  
+**Wydanie:** 9 grudnia 2026  
 
 Po uruchomieniu projektu realizujemy porównanie dwóch detektorów osób oraz prototyp lokalnego licznika dla jednej strefy. Klient otrzyma wyniki pozwalające wybrać metodę do dalszego użycia. Dokument określa zakres dostawy; otwarte warunki odbioru zawiera karta projektu.
+
+## Wartość dla klienta bez identyfikacji osób
+
+Zakres zostaje przy bieżącej liczbie osób w strefie i sygnale przekroczenia progu tłoku. To odpowiada decyzji operacyjnej przy stoisku: gdzie skierować obsługę i kiedy zareagować na zagęszczenie. Rozpoznawanie tożsamości, twarzy ani ponowne rozpoznawanie tej samej osoby po wyjściu z kadru nie wchodzi do dostawy.
+
+Korzyść z samego liczenia:
+
+- szybka informacja o obłożeniu strefy, bez panelu analitycznego i bez bazy gości;
+- porównywalny w czasie wskaźnik ruchu (szczyty, spadki, próg), także gdy absolutna dokładność jest ograniczona warunkami sceny;
+- wynik bez obrazu: na zewnątrz urządzenia wychodzi liczba, czas, metoda i sygnał progu;
+- mniejszy zakres obowiązków związanych z wizerunkiem i cechami pozwalającymi rozpoznać osobę niż przy systemie identyfikacji.
+
+Identyfikacja osób byłaby innym zleceniem: inne pytanie biznesowe, inna ocena ryzyka prawnego i dłuższy plan. Nie poprawia automatycznie błędu liczenia przy tłumie i przesłonięciach, a dokłada trwałe przetwarzanie cech wyglądu. Szersze uzasadnienie zawiera [brief](brief.md).
 
 ## Rezultaty dostawy
 

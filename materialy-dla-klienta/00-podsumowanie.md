@@ -8,7 +8,7 @@ Projekt został uruchomiony. Przygotowaliśmy kod prototypu z dwoma detektorami,
 
 ## Cel dla klienta
 
-Dostarczamy wskaźnik bieżącej obecności w jednej strefie przy stoisku konferencyjnym lub targowym. Docelowo liczba i sygnał tłoku mają pomagać w kierowaniu obsługą. Licznik obejmuje także przechodzących; nie mierzy zainteresowania, sprzedaży ani unikalnych odwiedzających.
+Dostarczamy wskaźnik bieżącej obecności w jednej strefie przy stoisku konferencyjnym lub targowym. Docelowo liczba i sygnał tłoku mają pomagać w kierowaniu obsługą — bez rozpoznawania osób. Samo liczenie wystarcza do decyzji o obsłudze i porównania godzin; identyfikacja to inne zlecenie (wizerunek, biometria, dłuższy plan). Licznik obejmuje także przechodzących; nie mierzy zainteresowania, sprzedaży ani unikalnych odwiedzających. Szersze uzasadnienie: [brief](brief.md).
 
 ## Stan prac
 

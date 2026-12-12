@@ -2,13 +2,23 @@
 
 **Dla:** mgr inż. Szymon Guzik  
 **Od:** zespół projektowy Dominik, Daria, Ania, Arek, Mateusz  
-**Wydanie:** 28 listopada 2026  
+**Wydanie:** 9 grudnia 2026  
 
 Projekt odpowiada na potrzebę wystawcy lub organizatora pojedynczego stoiska: bieżący odczyt liczby osób w jego otoczeniu ma pomagać kierować obsługę tam, gdzie robi się tłoczno. Oferujemy porównanie dwóch sposobów liczenia oraz prototyp przekazujący wynik bez obrazu. Skuteczność w konkretnej scenie zostanie oceniona w pomiarach.
 
 ## Problem i korzyść
 
 Bez licznika obsługa ocenia obłożenie wzrokowo. Trudno porównać poziom obecności w różnych porach wydarzenia i szybko zauważyć przekroczenie ustalonego progu. Bieżący wynik ma ułatwić reakcję obsługi. Historia liczb może być gromadzona przez system odbiorcy; budowa panelu analitycznego i trwałej bazy historii nie jest częścią tej dostawy.
+
+### Co daje samo liczenie (bez rozpoznawania osób)
+
+Decyzja przy stoisku dotyczy zwykle pytania „ile osób jest teraz w strefie” i „czy przekroczono próg tłoku”, a nie „kim jest ta osoba”. Na to pytanie wystarczy bieżąca liczba i sygnał progu. Obsługa może dorzucić osobę do rozmowy, otworzyć kolejne stanowisko albo uspokoić kolejkę, nie potrzebując tożsamości ani historii wizyt konkretnego gościa.
+
+Nawet gdy błąd liczby nie jest zerowy, stała metoda daje porównywalny wskaźnik w czasie: widać szczyty i spadki oraz moment przekroczenia progu. Dla kierowania obsługą liczy się przede wszystkim kierunek i skala zmiany oraz sygnał alarmowy, a nie absolutna precyzja co do osoby. Po pomiarze raportujemy błąd i granice zastosowania, żeby wynik nie był mylony z pełną analityką frekwencji.
+
+Rozpoznawanie osób (twarz, ponowne rozpoznanie po wyjściu z kadru, baza wizerunków) odpowiada na inne pytanie biznesowe: kto wrócił, kto jest unikalnym odwiedzającym, jak śledzić konkretną osobę. To osobny produkt, z obowiązkiem oceny ryzyka, zgód, ochrony biometrii i wizerunku oraz zwykle z trwałym przetwarzaniem cech wyglądu. Koszt i ryzyko tej ścieżki nie wynikają z potrzeby reakcji na tłok przy jednym stoisku i wykraczają poza ramy tej dostawy.
+
+Zostanie przy samym liczeniu oznacza dla klienta: wynik użytkowy w semestrze (liczba i sygnał bez obrazu), przetwarzanie obrazu na urządzeniu bez wysyłki wideo i bez bazy osób, oraz uniknięcie rozszerzenia zakresu o identyfikację. Identyfikacja może wejść dopiero jako osobna decyzja zakresu, po ocenie obowiązków prawnych i wpływu na plan.
 
 Liczba oznacza osoby fizycznie obecne w strefie w danej chwili. Nie oznacza zainteresowanych, klientów ani unikalnych odwiedzających. Nie rozróżniamy przejścia przez strefę od zatrzymania. Pomiar czasu pobytu oraz ocena opłacalności udziału w wydarzeniu wymagają osobnego zakresu i dodatkowych danych.
 
@@ -23,11 +33,15 @@ Liczba oznacza osoby fizycznie obecne w strefie w danej chwili. Nie oznacza zain
 
 Jest to zachowanie docelowe. Obecny prototyp udostępnia lokalny podgląd i CSV; cykl sekundowy, alarm oraz API wymagają wykonania i sprawdzenia.
 
+## Warunki kamery (propozycja)
+
+Propozycja zespołu na stoisko docelowe: jedna kamera, wysokość 2,2–2,8 m, kąt ok. 30–45°, odległość robocza 2–6 m (preferowane 2,5–4 m), stałe światło hali, montaż stały, obraz przetwarzany lokalnie bez wysyłki wideo. Szczegóły i punkty do potwierdzenia: [warunki ustawienia kamery](warunki-ustawienia-kamery.md).
+
 ## Dostawa i granice
 
 | W zakresie | Poza zakresem |
 | --- | --- |
-| Jedna kamera i jedna strefa | Wiele kamer, stoisk i lokalizacji |
+| Jedna kamera i jedna strefa wg propozycji warunków kamery | Wiele kamer, stoisk i lokalizacji |
 | HOG + SVM oraz gotowy model YOLO | Trenowanie modelu od zera |
 | Porównanie na wspólnych oznaczonych klatkach | Wnioskowanie o zainteresowaniu lub sprzedaży |
 | Jetson Nano do odbioru i telefon do testów pomocniczych | Zakup sprzętu i zastąpienie odbioru testem z laptopa |

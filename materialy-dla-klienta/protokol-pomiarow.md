@@ -2,9 +2,13 @@
 
 **Dla:** mgr inż. Szymon Guzik  
 **Od:** zespół projektowy Dominik, Daria, Ania, Arek, Mateusz  
-**Wydanie:** 28 listopada 2026  
+**Wydanie:** 9 grudnia 2026  
 
 Ten protokół określa wspólny sposób oceny HOG + SVM oraz YOLO na Jetson Nano. Propozycje zasad oceny wymagają uzgodnienia z opiekunem przed testami odbioru. Wynikiem będzie porównanie jakości i szybkości obu metod oraz osobna ocena wyjścia liczby dla klienta.
+
+## Warunki kamery przy pomiarze
+
+Porównanie metod na filmie Calle preciados nie wymaga montażu kamery stoiskowej. Odbiór w miejscu docelowym wykonujemy według propozycji [warunków ustawienia kamery](warunki-ustawienia-kamery.md): wysokość 2,2–2,8 m, kąt ok. 30–45°, odległość 2–6 m, stałe światło hali, jedna strefa, obraz lokalnie. Noc, deszcz i poza zakresem odległości oznaczamy jako nieobjęte, dopóki nie ma osobnego zbioru.
 
 ## Dane i oznaczenia
 
@@ -12,7 +16,7 @@ Przygotowujemy co najmniej 50 klatek z filmu Calle preciados. Zapisujemy źród�
 
 Każda klatka otrzymuje ręcznie oznaczoną liczbę osób i prostokąty ich położenia. Druga osoba sprawdza oznaczenia; rozbieżności rozstrzygamy przed biegiem. Do zatwierdzenia proponujemy: liczenie osoby, gdy środek dolnej krawędzi jej prostokąta znajduje się wewnątrz strefy lub na jej granicy. Zasada dla osób silnie zasłoniętych i wykluczanych oznaczeń musi być zapisana przed testem.
 
-Dla obecnego prototypu strefą jest cały kadr. Węższy obszar wymaga uzgodnienia i implementacji wyboru strefy. Dla obu metod używamy tych samych oznaczeń. Podział danych używanych do dostrajania i oceny zapisujemy przed pomiarem; testu odbioru nie dostrajamy do oczekiwanej końcowej sumy.
+Dla biegu na filmie strefą może być cały kadr albo ROI zapisany przed oceną. Na stoisku docelowym obowiązuje granica z [warunków kamery](warunki-ustawienia-kamery.md). Dla obu metod używamy tych samych oznaczeń. Podział danych używanych do dostrajania i oceny zapisujemy przed pomiarem; testu odbioru nie dostrajamy do oczekiwanej końcowej sumy.
 
 Materiał testowy i oznaczenia przechowujemy do odtworzenia oceny, z dostępem i okresem przechowywania uzgodnionym w projekcie. Ilustracje w raporcie mają zamazane rozpoznawalne wizerunki. Jeśli rozmycie lub kadrowanie zmienia wejście pomiarowe, obie metody otrzymują tę samą wersję, a zmianę odnotowujemy. Pliku filmu nie dołączamy do repozytorium.
 
