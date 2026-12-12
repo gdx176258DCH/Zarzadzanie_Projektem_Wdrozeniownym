@@ -1,80 +1,65 @@
-# Raport stanu projektu — licznik osób (zajęcia 13 grudnia 2026)
+# Stan projektu licznika osób
 
-**Przedmiot:** zarządzanie projektem wdrożeniowym  
-**Zespół:** Dominik, Daria, Ania, Arek, Mateusz  
-**Dla:** mgr inż. Szymon Guzik  
-**Data wydania:** 12 grudnia 2026  
+**Dla:** opiekun projektu (klient na zajęciach)  
+**Od:** zespół Dominik, Daria, Ania, Arek, Mateusz  
+**Data:** 12 grudnia 2026  
 
-## 1. Zakres przyjęty w semestrze
+## O co chodzi w projekcie
 
-Zlecenie przyjęte 25 listopada 2026 dotyczy **liczenia osób w jednej strefie**. W ofercie są dwa rozwiązania na tych samych klatkach:
+Chcemy policzyć, **ile osób jest w jednej strefie** (na przykład przy stoisku).
 
-- detektor klasyczny HOG + SVM,
-- sieć neuronowa (YOLOv8n).
+Porównamy dwa sposoby liczenia na tych samych zdjęciach z kamery:
 
-Sprzęt odbioru wydajności to **Jetson Nano**. Wynik użytkowy w semestrze to liczba obecnych i sygnał tłoku **bez obrazu**, bez identyfikacji osoby, bazy twarzy i emocji. Porównanie metod ma powstać na **wspólnym zbiorze co najmniej 50 oznaczonych klatek** według protokołu pomiarów. Klient wybiera wariant na co dzień po tabelach jakości i szybkości.
+1. metoda klasyczna (HOG),
+2. metoda z siecią neuronową (YOLO).
 
-## 2. Postęp względem planu
+Licznik ma działać na małym komputerze **Jetson Nano**, przy kamerze. Na co dzień wynik ma być **sama liczba** (i ewentualnie sygnał „jest tłoczno”) — **bez wysyłania wideo** i bez rozpoznawania, kto to jest. Twarze, baza osób i emocje **nie wchodzą** w ten semestr.
 
-| Etap planu | Oczekiwany rezultat | Stan na 12 XII 2026 |
-| --- | --- | --- |
-| Uruchomienie środowiska | Python, OpenCV, bieg na docelowym sprzęcie | **Zrobione** — Jetson Nano JP 4.6.1; unittest 9 OK; HOG i YOLO na filmie Calle preciados |
-| Dane testowe | ≥ 50 oznaczonych klatek | **W toku** — film publiczny jest; oznaczenia jeszcze nie |
-| Warunki kamery | opis ustawienia | **Zrobione** — dokument warunków; kamera CSI IMX219 na CAM0 |
-| Prototyp i monitoring | odczyt kamery, zapis dowodów | **Zrobione w zakresie diagnostyki** — Argus, okno YOLO, zapis hitów JPG, panel przeglądu |
-| Porównanie HOG vs YOLO | tabele jakości i szybkości (3 szerokości) | **Nie rozpoczęte** — wymaga oznaczeń |
-| Wyjście dla klienta | liczba / sygnał bez wideo, test odbiorcy | **Nie rozpoczęte** |
-| Zamknięcie | raport, prezentacja, decyzja klienta | **Przed nami** |
+Na końcu porównania Państwo wybieracie, który sposób liczenia zostaje na co dzień.
 
-Sprint 1 w Jirze kończy się 13 grudnia 2026. Domknięte w Sprintcie 1 m.in.: SCRUM-10, SCRUM-11, SCRUM-14, SCRUM-16, SCRUM-24. Otwarte m.in.: SCRUM-12 (dane), SCRUM-27 (dokumentacja ROI); epik SCRUM-25 w toku.
+## Gdzie jesteśmy dziś
 
-## 3. Co zostało potwierdzone technicznie
+Krótko: **sprzęt i prototyp działają**. Mamy kamerę na Jetsonie, oba sposoby liczenia uruchomione na filmie testowym oraz narzędzie do oglądania przykładowych klatek w zespole.
 
-### Środowisko i film
+Jeszcze **nie mamy** oficjalnego pomiaru jakości. Do tego potrzeba co najmniej **50 ręcznie oznaczonych klatek** (ile osób naprawdę jest na obrazie). Dopiero potem porównamy obie metody uczciwie, według wspólnego protokołu.
 
-- Lokalnie (9 XII): HOG na filmie zespołu, CSV, 9 testów OK.
-- Na Jetson Nano (12 XII): te same testy; HOG na Calle preciados (szerokość 640) — kod 0; mediana czasu przetwarzania ok. 232 ms/klatka (~4 kl/s na tym biegu).
-- YOLO na Nano: model ONNX + onnxruntime CUDA; bieg na tym samym filmie — kod 0; mediana ok. 277 ms/klatka przy szerokości 640.
+## Co już zrobiliśmy
 
-To są pomiary **czasu na filmie testowym**, nie odbiór czułości ani potwierdzenie propozycji 10 klatek na sekundę.
+| Temat | Stan |
+| --- | --- |
+| Uruchomienie na Jetson Nano | Gotowe — program startuje, testy przechodzą |
+| Metoda klasyczna (HOG) | Działa lokalnie i na Nano, także na filmie testowym |
+| Metoda sieciowa (YOLO) | Działa na Nano na tym samym filmie; działa też z kamerą na żywo |
+| Kamera | Podłączona i czyta obraz; mamy opis, jak ją ustawić |
+| Zbieranie przykładów | Program zapisuje wybrane klatki z ramkami (bez ciągłego nagrywania pokoju) |
+| Przegląd w zespole | Jest prosty panel w przeglądarce: galeria klatek, ocena „zgodna / za dużo / za mało”, notatki |
+| Dokumenty dla klienta | Brief, oferta, karta, protokół, warunki kamery, stan i ryzyka |
 
-### Kamera i zbieranie materiału
+Na filmie testowym zmierzyliśmy też **szybkość** (ile czasu zajmuje jedna klatka). To pokazuje, że Nano liczy w czasie rzeczywistym w tempie kilku klatek na sekundę przy ustawieniu testowym. To **nie** jest jeszcze decyzja, czy spełniamy zaproponowany próg „10 klatek na sekundę” i „90% wykryć” — te liczby nadal są **propozycją do uzgodnienia**, po pomiarze na oznaczonych klatkach.
 
-- Moduł **IMX219-77** na J13 (CAM0), urządzenie `/dev/video0`.
-- Podgląd CSI przez **Argus** (`--backend argus`) — ścieżka V4L2 na tym module dawała jednolity zielony obraz (surowy Bayer).
-- Monitoring YOLO z kamery zapisuje **hity** (JPG z ramkami) oraz indeks CSV, bez ciągłego nagrania wideo z miejsca prywatnego.
-- **Panel weryfikacji** (lokalnie `127.0.0.1:8765`): galeria hitów, ocena ludzka, warunki kadru; tryby *Przegląd* i *Zbieranie*.
-- Instrukcja testera obejmuje skrypty: `uruchom-hog.sh`, `uruchom-yolo.sh`, `uruchom-okno-weryfikacja.sh`, `uruchom-panel.sh`.
+## Czego jeszcze nie ma
 
-### Obserwacje terenowe (diagnostyka, nie pomiar protokołu)
+- co najmniej 50 oznaczonych klatek i sprawdzenie ich przez drugą osobę,
+- tabel porównania obu metod (jakość i szybkość na tych samych klatkach, w trzech szerokościach obrazu),
+- gotowego wyjścia „tylko liczba / sygnał tłoku” do Waszego systemu i testu odbioru,
+- ostatecznego przypisania ról w zespole,
+- Waszej decyzji o progu jakości i szybkości oraz o formie wyniku na co dzień.
 
-Przy teście z okna w warunkach śniegu model zgłaszał m.in. fałszywe wykrycia (np. zwierzęta) i rozjazd tymczasowych ID względem sumy potwierdzonych śladów. To potwierdza potrzebę oznaczeń i ocen w panelu; takie sceny są poza warunkami odbioru, dopóki nie powstanie osobny zbiór.
+## Co jest w zakresie, a czego nie robimy
 
-## 4. Co jest poza postępem / nadal otwarte
+**Robimy:** liczenie osób w jednej strefie, dwa sposoby liczenia, praca na Jetson Nano, porównanie na wspólnych oznaczonych klatkach, wynik bez obrazu.
 
-- **Oznaczenie ≥ 50 klatek** i druga osoba sprawdzająca (SCRUM-12) — blokuje tabele jakości.
-- **Porównanie HOG i YOLO** na tych samych oznaczonych klatkach w trzech szerokościach.
-- **Przydział pięciu ról** w zespole.
-- **Kontrakt wyjścia** (cykl sekundowy, sygnał tłoku, odbiorca API) i akceptacja klienta dla progu 90% / 10 kl/s.
-- Test w warunkach stoiska według dokumentu warunków kamery (wysokość, kąt, światło hali).
+**Nie robimy w tym semestrze:** rozpoznawania tożsamości, bazy twarzy, emocji, trwałego archiwum nagrań z miejsca prywatnego ani wnioskowania o sprzedaży czy „zainteresowaniu” stoiskiem.
 
-## 5. Zakres — co pozostaje w środku, a co nie
+## Co dalej (kolejność)
 
-**W zakresie:** liczba osób w strefie, dwa detektory, Jetson Nano, protokół porównania, wynik bez obrazu.  
-**Poza zakresem semestru:** tożsamość, baza twarzy, emocje, trwała baza nagrań z miejsca prywatnego, pomiar „zainteresowania” sprzedażą.
+1. Oznaczyć wspólny zestaw klatek z filmu testowego (minimum 50) i sprawdzić oznaczenia.  
+2. Puścić obie metody na Jetsonie na tym zestawie i wypełnić tabele z protokołu.  
+3. Przejrzeć w panelu przykładowe klatki z kamery — jako uzupełnienie (gdzie model się myli), nie zamiast oficjalnego pomiaru.  
+4. Ustalić z Wami próg jakości i szybkości oraz to, dokąd ma trafiać sama liczba.
 
-## 6. Proponowany następny krok zespołu
+## Ważne zastrzeżenie
 
-1. Domknąć SCRUM-12: wybrać i oznaczyć ≥ 50 klatek z Calle preciados, sprawdzenie krzyżowe.  
-2. Uruchomić biegi HOG i YOLO na Nano na tym zbiorze; wypełnić tabele protokołu.  
-3. Na zajęciach przeglądać hity z panelu jako materiał uzupełniający (błędy typu FP), nie jako zamiennik oznaczeń.  
-4. Przypisać role i uzgodnić z prowadzącym / klientem próg oraz format wyjścia.
+Film uliczny i krótkie testy z okna (na przykład przy śniegu) pomagają nam uczyć się błędów modelu. **Nie zastępują** pomiaru na oznaczonych klatkach ani testu w docelowym miejscu stoiska.
 
-## 7. Linki
-
-- Repozytorium: https://github.com/gdx176258DCH/Zarzadzanie_Projektem_Wdrozeniownym  
-- Jira (oś czasu): https://student-team-zpw.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline  
-- Komplet dokumentów klienta: katalog `materialy-dla-klienta/` (brief, oferta, karta, protokół, warunki kamery, stan i ryzyka)  
-- Instrukcja testera Jetson: `jetson-nano/instrukcja-dla-testera.md` w repozytorium  
-
-Ten raport opisuje stan prac zespołu. Nie zastępuje akceptacji klienta ani pomiaru odbioru na oznaczonych klatkach.
+Pełniejszy opis stanu i ryzyk: dokument „Stan realizacji i ryzyka”. Instrukcja uruchomienia na Jetsonie jest w repozytorium zespołu (`jetson-nano/instrukcja-dla-testera.md`).
