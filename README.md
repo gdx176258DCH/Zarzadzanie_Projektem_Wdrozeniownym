@@ -12,11 +12,12 @@ Dokument do przekazania klientowi: [podsumowanie w Wordzie](Podsumowanie-projekt
 
 | W zakresie | Poza zakresem |
 |---|---|
-| Jedna kamera, jedna strefa; Jetson Nano do odbioru; telefon do testów | Tożsamość, baza twarzy, emocje |
+| Jedna kamera, jedna strefa z możliwością wyboru obszaru ROI; Jetson Nano do odbioru; telefon do testów | Tożsamość, baza twarzy, emocje |
 | Dwa rozwiązania porównane na tych samych klatkach | Obraz w chmurze, wiele kamer |
 | Protokół pomiarów, co najmniej 50 oznaczonych klatek | Trenowanie modelu od zera |
 
 Program nadaje osobie tymczasowy numer śladu, żeby nie liczyć jej dwa razy. Numer żyje najwyżej kilka sekund, nie zostaje po sesji i nie wskazuje tożsamości.
+Użytkownik może również wskazać obszar zliczania bezpośrednio na obrazie z kamery, zaznaczając myszą prostokątną strefę ROI (Region of Interest).
 
 ## Dwa rozwiązania
 

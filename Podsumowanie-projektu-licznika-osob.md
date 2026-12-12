@@ -37,6 +37,8 @@ Ustalono temat liczenia osób w jednej strefie oraz skład zespołu. Uruchomiono
 
 W repozytorium znajduje się jedna aplikacja LicznikPrzechodniow z wyborem HOG + SVM lub YOLOv8n. YOLO jest domyślnym detektorem i ma implementację przez OpenCV DNN na procesorze. Aplikacja obsługuje kamerę lub plik filmu, zmianę szerokości obrazu, lokalny podgląd, ustawienia detekcji i śledzenia oraz zapis wyników CSV. Przygotowano instrukcję instalacji, uruchomienia, testów i ograniczeń.
 
+Użytkownik może również wskazać na obrazie prostokątny obszar ROI (Region of Interest).
+
 CSV zapisuje między innymi liczbę wykryć na klatce, narastającą sumę potwierdzonych śladów, czasy przetwarzania i część konfiguracji. Bieżąca liczba oraz suma śladów są różnymi wielkościami. Prototyp nie realizuje jeszcze uzgodnionego cyklu sekundowego, sygnału tłoku ani wysyłki przez API.
 
 Śledzenie wykorzystuje tymczasowe numery, bez rozpoznawania tożsamości i bez zapisywania numerów do CSV. Niewidoczny ślad jest domyślnie podtrzymywany do 3 sekund po ostatnim wykryciu; widoczna osoba może mieć ten sam numer dłużej. Powrót do kadru może utworzyć nowy ślad, dlatego suma śladów nie oznacza liczby unikalnych osób.
