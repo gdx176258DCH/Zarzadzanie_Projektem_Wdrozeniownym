@@ -30,6 +30,16 @@ Q/Esc kończy pracę. R zeruje licznik i rozpoczyna nową sesję w CSV. `--sourc
 .\.venv\Scripts\python.exe main.py --detector hog --width 640 --confirm-window 3 --max-gap 2 --nms 0.45 --pyramid-scale 1.05 --source "dane\przechodnie.mp4" --csv "wyniki\hog.csv"
 ```
 
+Galeria hitów z nagrania (ten sam format co monitoring z kamery, pod panel ocen):
+
+```bash
+./uruchom-galeria-z-filmu.sh dane/Calle_preciados.ogv
+./uruchom-galeria-z-filmu.sh /sciezka/do/market.mp4 wyniki/galeria-market 640 yolo --panel
+./uruchom-panel.sh wyniki/galeria-market
+```
+
+Na filmie odstęp zapisu hitów liczy się w czasie materiału (domyślnie co 3 s albo przy zmianie sumy). Surowych nagrań i katalogu `wyniki/` nie commitnij.
+
 CSV jest nadpisywany przy tej samej nazwie. Zawiera datę, numer klatki i sesji, czas filmu, rozdzielczość, liczbę wykryć, sumę ID, czasy detekcji/śledzenia/przetwarzania, wersję OpenCV i ustawienia. Nie wylicza precyzji ani czułości bez oznaczeń referencyjnych. FPS to szybkość pętli, nie FPS kamery. Dla filmu tracker korzysta z czasu `numer klatki / FPS materiału`; pliki o zmiennym FPS wymagają dokładniejszej obsługi znaczników czasu.
 
 ## Nakładanie się osób i odległość

@@ -368,16 +368,28 @@ def run(args):
 
             # Zapis klatki z osobami do weryfikacji naocznej (obraz + liczba w indeksie).
             # Uwaga: tymczasowe ID na ramce (np. 20, 21) ≠ suma potwierdzonych przechodniów.
+            # Przy filmie odstęp liczymy w czasie materiału (jak przy streamie co N s obrazu),
+            # nie w czasie zegara — inaczej szybki bieg offline zapisałby prawie nic.
             if hits_dir is not None and len(boxes) > 0:
-                now_hit = time.perf_counter()
+                if isinstance(source, str):
+                    now_hit = float(timestamp)
+                else:
+                    now_hit = time.perf_counter()
                 count_now = zone_total if zone is not None else tracker.total
-                visible_ids = tuple(ident for ident, _ in tracks)
+                # Zbiór ID (kolejność w trackerze nie ma znaczenia — inaczej film zapisuje prawie każdą klatkę).
+                visible_ids = frozenset(ident for ident, _ in tracks)
                 due = (now_hit - last_hit_at) >= args.save_hits_interval
                 changed = count_now != last_hit_count
                 ids_changed = visible_ids != last_visible_ids
-                if due or changed or ids_changed:
+                # Film offline: tylko odstęp czasu materiału + zmiana sumy (jak rytm streamu).
+                # Zmiana zestawu ID na filmie przy HOG miga co klatkę i zalewa galerię.
+                if isinstance(source, str):
+                    should_save = due or changed
+                else:
+                    should_save = due or changed or ids_changed
+                if should_save:
                     stamp = datetime.now().astimezone().strftime('%Y%m%d-%H%M%S')
-                    ids_part = '-'.join(str(i) for i in visible_ids) if visible_ids else '0'
+                    ids_part = '-'.join(str(i) for i in sorted(visible_ids)) if visible_ids else '0'
                     name = 'hit_{:06d}_{}_w{:02d}_suma{}_ids{}.jpg'.format(
                         number, stamp, len(boxes), count_now, ids_part)
                     path = hits_dir / name

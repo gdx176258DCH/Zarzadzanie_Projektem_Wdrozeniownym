@@ -150,6 +150,7 @@ export PATH="$HOME/.local/bin:$PATH"
 | `./uruchom-hog.sh [film] [szerokość]` | HOG na filmie, bez okna; CSV w `wyniki/hog-….csv` |
 | `./uruchom-yolo.sh [film] [szerokość]` | YOLO na filmie, bez okna; CSV w `wyniki/yolo-….csv` |
 | `./uruchom-okno-weryfikacja.sh [katalog_hitów] [szerokość]` | **Monitoring z kamery CSI (Argus)** + okno YOLO + zapis hitów JPG |
+| `./uruchom-galeria-z-filmu.sh SCIEZKA_FILMU [katalog] [szer.] [yolo\|hog] [--panel]` | **Z nagrania** (Calle, market, …) robi ten sam katalog hitów co stream; potem panel |
 | `./uruchom-panel.sh [katalog_hitów]` | **Panel w przeglądarce** — galeria, oceny, warunki kadru (domyślnie bez kamery na żywo) |
 
 Domyślne wartości:
@@ -173,6 +174,19 @@ python3 -m unittest -v
 - Kod wyjścia `0` = program doszedł do końca.
 - YOLO wymaga `models/yolov8n.onnx` i `onnxruntime-gpu` w `~/.local` użytkownika `zgredek`.
 - To **nie** jest pomiar jakości do protokołu — do odbioru potrzeba oznaczonych klatek (SCRUM-12).
+
+### 4.1. Galeria z nagrania (jak ze streamu)
+
+Gdy macie plik (Calle, supermarket, inne nagranie zespołu) i chcecie tę samą galerię co po monitoringu z kamery:
+
+```bash
+cd ~/paczka/LicznikPrzechodniow   # albo lokalnie: katalog LicznikPrzechodniow z Gita
+./uruchom-galeria-z-filmu.sh /sciezka/do/nagrania.mp4
+# albo od razu z panelem:
+./uruchom-galeria-z-filmu.sh /sciezka/do/nagrania.mp4 wyniki/galeria-market 640 yolo --panel
+```
+
+Powstaje katalog z `hit_*.jpg` i `hits-index.csv` — otwierasz go `./uruchom-panel.sh …` (tryb **Przegląd**). Surowego filmu nie commitnij; hity też zostają lokalnie w `wyniki/`.
 
 ---
 
