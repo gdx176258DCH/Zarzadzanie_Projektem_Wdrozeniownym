@@ -9,6 +9,7 @@ Pakiet obejmuje dokumenty po uruchomieniu projektu oraz odsyłacze do kodu, arch
 - Oferta realizacji: [Word](proposal.docx), [wersja tekstowa](proposal.md).
 - Karta projektu i decyzje: [Word](karta-projektu.docx), [wersja tekstowa](karta-projektu.md).
 - Protokół pomiarów: [Word](protokol-pomiarow.docx), [wersja tekstowa](protokol-pomiarow.md).
+- Protokoły techniczne (Argus, SSH, HTTP, CSV): [wersja tekstowa](protokoly-techniczne.md).
 - Warunki ustawienia kamery: [Word](warunki-ustawienia-kamery.docx), [wersja tekstowa](warunki-ustawienia-kamery.md).
 - Stan prac i ryzyka: [Word](stan-projektu.docx), [wersja tekstowa](stan-projektu.md).
 - Raport stanu na zajęcia 13 XII 2026: [Word](raport-stan-na-zajecia-2026-12-12.docx), [wersja tekstowa](raport-stan-na-zajecia-2026-12-12.md).

@@ -40,6 +40,13 @@ Galeria hitów z nagrania (ten sam format co monitoring z kamery, pod panel ocen
 
 Na filmie odstęp zapisu hitów liczy się w czasie materiału (domyślnie co 3 s albo przy zmianie sumy). Surowych nagrań i katalogu `wyniki/` nie commitnij.
 
+Wspólny deck z wielu galerii (jeden panel na wszystkie filmy):
+
+```bash
+./uruchom-deck.sh
+./uruchom-panel.sh wyniki/deck
+```
+
 CSV jest nadpisywany przy tej samej nazwie. Zawiera datę, numer klatki i sesji, czas filmu, rozdzielczość, liczbę wykryć, sumę ID, czasy detekcji/śledzenia/przetwarzania, wersję OpenCV i ustawienia. Nie wylicza precyzji ani czułości bez oznaczeń referencyjnych. FPS to szybkość pętli, nie FPS kamery. Dla filmu tracker korzysta z czasu `numer klatki / FPS materiału`; pliki o zmiennym FPS wymagają dokładniejszej obsługi znaczników czasu.
 
 ## Nakładanie się osób i odległość

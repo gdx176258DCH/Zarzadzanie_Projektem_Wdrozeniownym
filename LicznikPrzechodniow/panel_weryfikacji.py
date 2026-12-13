@@ -354,15 +354,21 @@ def build_html(hits_dir, hits, notes, selected_name, show_live=False):
             'widoczne ID: <b>{0}</b><br/>'.format(html_escape(ids_label))
             if ids_label else ''
         )
+        gal = (row.get('galeria') or '').strip()
+        gal_line = (
+            'galeria: <b>{0}</b><br/>'.format(html_escape(gal))
+            if gal else ''
+        )
         cards.append(
             '<a class="{klass}" href="/?hit={name}{live_q}">'
             '<img src="/img/{name}" alt="{name}"/>'
-            '<div class="meta"><b>w kadrze: {wk}</b> · potwierdzona suma: {suma}<br/>'
+            '<div class="meta">{gal_line}<b>w kadrze: {wk}</b> · potwierdzona suma: {suma}<br/>'
             '{ids_line}'
             '<span class="muted">{date}</span><br/>ocena: {ocena}</div></a>'.format(
                 klass=klass,
                 name=html_escape(name),
                 live_q=live_q,
+                gal_line=gal_line,
                 wk=html_escape(row.get('w_kadrze', '')),
                 suma=html_escape(row.get('suma_id', '')),
                 ids_line=ids_line,
@@ -399,13 +405,17 @@ def build_html(hits_dir, hits, notes, selected_name, show_live=False):
           <label>Notatka <input name="notatka" type="text" maxlength="200" placeholder="np. pies, śnieg, zasłonięcie"/></label>
           <button type="submit">Zapisz ocenę</button>
         </form>
-        <p class="report">Raport: <b>w kadrze = {wk}</b>, suma ID = {suma}, detektor = {det}</p>
+        <p class="report">Raport: <b>w kadrze = {wk}</b>, suma ID = {suma}, detektor = {det}{gal_part}</p>
         <img class="hero" src="/img/{plik}" alt="wybrany hit"/>
         '''.format(
             plik=html_escape(selected.get('plik_obrazu', '')),
             wk=html_escape(selected.get('w_kadrze', '')),
             suma=html_escape(selected.get('suma_id', '')),
             det=html_escape(selected.get('detector', '')),
+            gal_part=(
+                ', galeria = {0}'.format(html_escape(selected.get('galeria', '')))
+                if (selected.get('galeria') or '').strip() else ''
+            ),
         )
 
     hit_q = html_escape(selected_name) if selected_name else ''

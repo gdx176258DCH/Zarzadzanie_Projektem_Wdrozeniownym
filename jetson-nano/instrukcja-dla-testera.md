@@ -188,6 +188,20 @@ cd ~/paczka/LicznikPrzechodniow   # albo lokalnie: katalog LicznikPrzechodniow z
 
 Powstaje katalog z `hit_*.jpg` i `hits-index.csv` — otwierasz go `./uruchom-panel.sh …` (tryb **Przegląd**). Surowego filmu nie commitnij; hity też zostają lokalnie w `wyniki/`.
 
+### 4.2. Wspólny deck z wielu galerii
+
+Gdy każdy film ma własny folder (`wyniki/galeria-…`, `wyniki/weryfikacja-okno`, …), zbierz je w jeden panel:
+
+```bash
+cd ~/paczka/LicznikPrzechodniow
+./uruchom-deck.sh
+# albo tylko złożenie bez panelu:
+./uruchom-deck.sh --bez-panelu
+./uruchom-panel.sh wyniki/deck
+```
+
+Skrypt skanuje `wyniki/*/hits-index.csv`, kopiuje hity do `wyniki/deck/` (nazwy z prefiksem galerii) i otwiera ten sam panel. Na kartach widać pole **galeria**.
+
 ---
 
 ## 5. Zbieranie materiału z kamery (monitoring)

@@ -7,6 +7,7 @@ Wydanie 12 grudnia 2026. Projekt liczenia osób w jednej strefie przy stoisku. S
 - [Oferta realizacji](proposal.docx) ([tekst](proposal.md))
 - [Karta projektu i decyzje](karta-projektu.docx) ([tekst](karta-projektu.md))
 - [Protokół pomiarów](protokol-pomiarow.docx) ([tekst](protokol-pomiarow.md))
+- [Protokoły techniczne](protokoly-techniczne.md) (CSI/Argus, SSH, HTTP panelu, CSV lokalnie)
 - [Warunki ustawienia kamery](warunki-ustawienia-kamery.docx) ([tekst](warunki-ustawienia-kamery.md))
 - [Stan prac i ryzyka](stan-projektu.docx) ([tekst](stan-projektu.md))
 - [Raport stanu na zajęcia 13 XII 2026](raport-stan-na-zajecia-2026-12-12.docx) ([tekst](raport-stan-na-zajecia-2026-12-12.md))
